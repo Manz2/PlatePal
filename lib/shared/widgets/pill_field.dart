@@ -27,6 +27,7 @@ class PillField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.none,
     this.focusNode,
     this.autofocus = false,
+    this.inlineLabel = false,
     super.key,
   });
 
@@ -55,6 +56,9 @@ class PillField extends StatelessWidget {
   final FocusNode? focusNode;
   final bool autofocus;
 
+  /// Beschriftung links im Feld statt darüber (Anmeldeseite).
+  final bool inlineLabel;
+
   @override
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
@@ -81,8 +85,10 @@ class PillField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ExcludeSemantics(child: Text(label, style: AppText.label)),
-        const SizedBox(height: 6),
+        if (!inlineLabel) ...[
+          ExcludeSemantics(child: Text(label, style: AppText.label)),
+          const SizedBox(height: 6),
+        ],
         Semantics(
           label: label,
           child: TextField(
@@ -120,11 +126,17 @@ class PillField extends StatelessWidget {
                 color: tone.foreground.withValues(alpha: 0.6),
                 fontWeight: FontWeight.w500,
               ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 22,
-                vertical: 17,
+              contentPadding: EdgeInsets.fromLTRB(
+                inlineLabel ? 0 : 22,
+                17,
+                22,
+                17,
               ),
               suffixIcon: suffix,
+              prefixIcon: inlineLabel
+                  ? _InlineLabel(label: label, color: tone.foreground)
+                  : null,
+              prefixIconConstraints: const BoxConstraints(),
               border: idle,
               enabledBorder: idle,
               disabledBorder: idle,
@@ -146,4 +158,22 @@ class PillField extends StatelessWidget {
       ],
     );
   }
+}
+
+class _InlineLabel extends StatelessWidget {
+  const _InlineLabel({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(left: 22, right: 10),
+    child: SizedBox(
+      width: MediaQuery.textScalerOf(context).scale(74),
+      child: ExcludeSemantics(
+        child: Text(label, style: AppText.label.copyWith(color: color)),
+      ),
+    ),
+  );
 }

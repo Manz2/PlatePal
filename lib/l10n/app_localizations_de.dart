@@ -841,4 +841,7 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get authVerifyOptionalTitle => 'E-Mail bestätigen';
 }
