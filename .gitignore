@@ -28,6 +28,7 @@ env/*.json
 android/app/google-services.json
 functions/.env
 functions/.env.*
+!functions/.env.example
 .firebaserc
 *service-account*.json
 /local-backups/

@@ -1,0 +1,1 @@
+export { onUserDeleted } from "./onUserDeleted";

@@ -1,0 +1,112 @@
+rules_version = '2';
+
+// Vertrag: docs/architecture/03-data-model.md
+// Grenzen der Prüfung: docs/architecture/06-security-and-multi-tenancy.md
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function fields(data, required, optional) {
+      return data.keys().hasAll(required) && data.keys().hasOnly(required.concat(optional));
+    }
+
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function nullableText(value, max) {
+      return value == null || text(value, 1, max);
+    }
+
+    function nullableInt(value, min, max) {
+      return value == null || (value is int && value >= min && value <= max);
+    }
+
+    // Muster für zwei Storage-Pfade des eigenen Kontos: users/{uid}/recipes/{recipeId}/{Datei}.
+    // Einmal je Schreibvorgang gebaut, denn Regeln dürfen höchstens 1.000 Ausdrücke auswerten.
+    function imagePattern(uid) {
+      return 'users/' + uid + '/recipes/[^/|]{1,128}/[^/|]{1,128}[|]users/' + uid
+        + '/recipes/[^/|]{1,128}/[^/|]{1,128}';
+    }
+
+    // Ein fehlendes Feld oder ein falscher Typ ist ein Fehler und damit ein Nein.
+    function image(value, pattern) {
+      return value.keys().hasOnly(['path', 'thumbPath'])
+        && (value.path + '|' + value.thumbPath).matches(pattern);
+    }
+
+    // Regeln kennen keine Schleifen, deshalb wird jeder der 8 Plätze einzeln geprüft.
+    function attachments(list, pattern) {
+      let size = list.size();
+      return list is list && size <= 8
+        && (size < 1 || image(list[0], pattern)) && (size < 2 || image(list[1], pattern))
+        && (size < 3 || image(list[2], pattern)) && (size < 4 || image(list[3], pattern))
+        && (size < 5 || image(list[4], pattern)) && (size < 6 || image(list[5], pattern))
+        && (size < 7 || image(list[6], pattern)) && (size < 8 || image(list[7], pattern));
+    }
+
+    function diets(list) {
+      return list is list && list.size() <= 3
+        && list.hasOnly(['vegan', 'vegetarian', 'glutenFree']);
+    }
+
+    function recipe(data, uid) {
+      let pattern = imagePattern(uid);
+      return fields(data,
+          ['title', 'description', 'ingredients', 'steps', 'diets', 'attachments', 'isFavorite',
+           'createdAt', 'updatedAt', 'schemaVersion'],
+          ['servings', 'totalMinutes', 'cover', 'sourceUrl'])
+        && text(data.title, 1, 200)
+        && text(data.description, 0, 2000)
+        && nullableInt(data.get('servings', null), 1, 99)
+        && nullableInt(data.get('totalMinutes', null), 0, 100000)
+        // Bis zu 200 Einträge lassen sich nicht einzeln prüfen, nur Art und Anzahl.
+        && data.ingredients is list && data.ingredients.size() <= 200
+        && data.steps is list && data.steps.size() <= 200
+        && diets(data.diets)
+        && (data.get('cover', null) == null || image(data.cover, pattern))
+        && attachments(data.attachments, pattern)
+        && data.isFavorite is bool
+        && nullableText(data.get('sourceUrl', null), 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time
+        && data.schemaVersion is int && data.schemaVersion >= 1;
+    }
+
+    function profile(data, uid) {
+      let photo = data.get('photoPath', null);
+      return fields(data, ['displayName', 'updatedAt'], ['photoPath'])
+        && text(data.displayName, 1, 60)
+        && (photo == null || (text(photo, 1, 500) && photo.matches('users/[^/]+/profile/[^/]+')
+            && photo.split('/')[1] == uid))
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      // Löschen übernimmt onUserDeleted zusammen mit dem Konto.
+      allow get: if isOwner(uid);
+      allow create, update: if isOwner(uid) && profile(request.resource.data, uid);
+
+      match /recipes/{recipeId} {
+        allow read, delete: if isOwner(uid);
+        // create gilt auch fürs Wiederherstellen und behält dann das alte createdAt.
+        allow create: if isOwner(uid) && recipe(request.resource.data, uid);
+        allow update: if isOwner(uid) && recipe(request.resource.data, uid)
+          && request.resource.data.createdAt == resource.data.createdAt;
+      }
+
+      // Zähler für den KI-Import. Schreiben darf nur die Function.
+      match /aiUsage/{day} {
+        allow read: if isOwner(uid);
+      }
+    }
+
+    match /config/app {
+      allow get: if true;
+    }
+
+    // Alles andere, auch _rtdbMigration, bleibt ohne Regel gesperrt.
+  }
+}
