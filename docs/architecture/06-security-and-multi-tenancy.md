@@ -24,6 +24,7 @@ Alle Daten liegen unter `users/{uid}` und gehören genau einem Konto ([ADR-0002]
 
 - Geprüft werden Pflichtfelder, Typen, Längen und dass keine fremden Felder dazukommen. Das gilt beim Ändern für das ganze Dokument, auch wenn die App nur einzelne Felder schickt. Umgezogene Rezepte müssen die Grenzen deshalb auch einhalten, sonst lassen sie sich nicht mehr ändern.
 - Grenzen, die nicht im Datenmodell stehen: `sourceUrl` 1 bis 2.000 Zeichen, `totalMinutes` 0 bis 100.000.
+- Textlängen zählen in UTF-16-Einheiten, ein Emoji also mindestens doppelt. Die Eingabefelder begrenzen genauso.
 - `updatedAt` muss die Serverzeit sein. `createdAt` bleibt beim Ändern gleich. Beim Anlegen ist es frei, damit „Rückgängig“ das alte Datum behält.
 - `cover`, `attachments` und `photoPath` dürfen nur auf Bilder im eigenen Konto zeigen.
 

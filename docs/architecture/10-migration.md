@@ -58,6 +58,7 @@ Jeder Fall steht mit Pfad im Bericht. Namen, E-Mail-Adressen und Rezeptinhalte s
 | `recipeBroken` | kein Rezept oder völlig leer, wird ausgelassen |
 | `recipeDeleted` | als gelöscht markiert, wird ausgelassen |
 | `titleMissing`, `listInvalid`, `dietInvalid`, `stepInvalid`, `ingredientEmpty`, `ingredientNameMissing`, `sourceUrlInvalid`, `createdAtUnknown` | Feld fehlt oder ist kaputt, der Rest zieht um |
+| `sourceUrlInvalid` auch bei mehr als 2.000 Zeichen | Link fehlt, sonst ließe sich das Rezept nicht mehr ändern |
 | `textShortened`, `listShortened` | auf die Grenze gekürzt, bei Rezepten mit alter Länge |
 | `imageMissing`, `imageUnreadable`, `imageForeign`, `imagePlaceholder` | Bild fehlt, ist nicht lesbar, liegt außerhalb der alten Ordner oder war nur der Platzhalter |
 | `favoriteDangling`, `favoriteOutsideGroup` | Favorit zeigt auf nichts oder auf ein Rezept außerhalb der Gruppe |

@@ -89,6 +89,8 @@ test('Rezept: Grenzwerte sind erlaubt', async () => {
     { ...recipe, title: 'x'.repeat(200), description: 'ß'.repeat(2000), servings: 99, isFavorite: true },
     { ...recipe, ingredients: Array(200).fill(flour), steps: Array(200).fill('Rühren'), diets: ['vegan', 'vegetarian', 'glutenFree'] },
     { ...recipe, attachments: Array.from({ length: 8 }, (_, i) => picture(i)) },
+    // Die Regeln zählen UTF-16-Einheiten, ein Emoji also mindestens doppelt. Die App begrenzt genauso.
+    { ...recipe, title: '🍲'.repeat(100), sourceUrl: 'x'.repeat(2000) },
   ].entries()) await assertSucceeds(setDoc(recipeRef(`gut-${index}`), data));
 });
 

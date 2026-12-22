@@ -14,5 +14,6 @@ Uri? parseWebLink(String input) {
   final host = uri.host;
   final valid =
       host.contains('.') && !host.startsWith('.') && !host.endsWith('.');
-  return valid ? uri : null;
+  // Mehr nimmt der Server nicht an (docs/architecture/06-security-and-multi-tenancy.md).
+  return valid && uri.toString().length <= 2000 ? uri : null;
 }

@@ -111,8 +111,7 @@ class PillField extends StatelessWidget {
             maxLines: maxLines,
             inputFormatters: [
               ...inputFormatters,
-              if (maxLength case final max?)
-                LengthLimitingTextInputFormatter(max),
+              if (maxLength case final max?) _LengthLimit(max),
             ],
             style: TextStyle(
               fontSize: 18,
@@ -179,4 +178,36 @@ class _InlineLabel extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Begrenzt auf UTF-16-Einheiten wie die Firestore-Regeln. Der Formatter von
+/// Flutter zählt sichtbare Zeichen: Ein Text mit vielen Emojis wäre dann für
+/// den Server zu lang und ginge nach dem Speichern verloren.
+class _LengthLimit extends TextInputFormatter {
+  const _LengthLimit(this.max);
+
+  final int max;
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text.length <= max) return newValue;
+    if (oldValue.text.length == max && oldValue.selection.isCollapsed) {
+      return oldValue;
+    }
+    var end = 0;
+    for (final character in newValue.text.characters) {
+      if (end + character.length > max) break;
+      end += character.length;
+    }
+    return TextEditingValue(
+      text: newValue.text.substring(0, end),
+      selection: TextSelection(
+        baseOffset: newValue.selection.start.clamp(0, end),
+        extentOffset: newValue.selection.end.clamp(0, end),
+      ),
+    );
+  }
 }

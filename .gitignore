@@ -31,7 +31,7 @@ functions/.env.*
 !functions/.env.example
 .firebaserc
 *service-account*.json
-/local-backups/
+local-backups/
 
 # Functions, Firebase-Emulator
 functions/node_modules/
