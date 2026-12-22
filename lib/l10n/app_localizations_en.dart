@@ -836,5 +836,5 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authVerifyOptionalTitle => 'Confirm your email';
+  String get loadFailedTitle => 'That didn’t work';
 }

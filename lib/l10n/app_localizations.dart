@@ -1535,11 +1535,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
 
-  /// No description provided for @authVerifyOptionalTitle.
+  /// No description provided for @loadFailedTitle.
   ///
   /// In de, this message translates to:
-  /// **'E-Mail bestätigen'**
-  String get authVerifyOptionalTitle;
+  /// **'Das hat nicht geklappt'**
+  String get loadFailedTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -40,6 +40,7 @@ abstract final class DeviceSettingsKeys {
   static const language = 'device.language';
   static const recipeFontSize = 'device.recipe_font_size';
   static const recipeSort = 'device.recipe_sort';
+  static const todaySuggestion = 'device.today_suggestion';
   static const authRegisteredUids = 'device.auth_registered_uids';
   static const authPromptedUids = 'device.auth_prompted_uids';
 
@@ -48,6 +49,7 @@ abstract final class DeviceSettingsKeys {
     language,
     recipeFontSize,
     recipeSort,
+    todaySuggestion,
     authRegisteredUids,
     authPromptedUids,
   };

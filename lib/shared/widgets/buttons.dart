@@ -37,6 +37,7 @@ class PillButton extends StatelessWidget {
     this.busy = false,
     this.alignStart = false,
     this.foreground,
+    this.horizontalPadding = 22,
     super.key,
   });
 
@@ -57,6 +58,9 @@ class PillButton extends StatelessWidget {
 
   /// Andere Schriftfarbe als die des Stils.
   final Color? foreground;
+
+  /// Innenabstand links und rechts; kleiner, wo zwei Knöpfe nebeneinander stehen.
+  final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -91,8 +95,8 @@ class PillButton extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: height),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 22,
+                padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
                   vertical: 8,
                 ),
                 child: Row(
