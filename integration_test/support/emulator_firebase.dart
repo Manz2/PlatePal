@@ -2,6 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore_platform_interface/cloud_firestore_platform_interface.dart';
+// Nicht öffentlich exportiert, siehe connectFirestore.
+// ignore: implementation_imports
+import 'package:cloud_firestore_platform_interface/src/method_channel/method_channel_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -54,14 +58,20 @@ class EmulatorFirebase {
 
   /// Abmelden beendet die Instanz; `firestoreProvider` baut sie danach neu auf
   /// und braucht den Emulator dabei wieder.
-  static FirebaseFirestore connectFirestore(FirebaseApp app) =>
-      FirebaseFirestore.instanceFor(app: app)
-        ..settings = Settings(
-          host: '$host:$_firestorePort',
-          sslEnabled: false,
-          persistenceEnabled: true,
-          cacheSizeBytes: firestoreCacheSizeBytes,
-        );
+  static FirebaseFirestore connectFirestore(FirebaseApp app) {
+    // Das Plugin baut jede Instanz aus der Standard-App, die es hier nicht gibt.
+    FirebaseFirestorePlatform.instance = MethodChannelFirebaseFirestore(
+      app: app,
+      databaseId: '(default)',
+    );
+    return FirebaseFirestore.instanceFor(app: app)
+      ..settings = Settings(
+        host: '$host:$_firestorePort',
+        sslEnabled: false,
+        persistenceEnabled: true,
+        cacheSizeBytes: firestoreCacheSizeBytes,
+      );
+  }
 
   /// Ohne diese Prüfung sähe ein fehlender Emulator wie ein Fehler der App aus.
   static Future<void> _expectRunning(String name, int port) async {

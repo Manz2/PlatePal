@@ -41,6 +41,7 @@ dependencies:
   path: ^1.9.1
 
 dev_dependencies:
+  cloud_firestore_platform_interface: ^8.3.0
   flutter_test:
     sdk: flutter
   integration_test:
