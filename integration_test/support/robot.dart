@@ -113,6 +113,8 @@ class Robot {
         tester.widget<EditableText>(field.first).controller.text;
     // Eine echte Tastatur kann beim Öffnen noch den alten Stand melden.
     for (var attempt = 0; attempt < 3 && current() != text; attempt++) {
+      // Sonst öffnet flutter_test für dasselbe Feld keine Tastatur mehr.
+      tester.binding.focusedEditable = null;
       await tester.enterText(field.first, text);
       await pause(200);
       await closeKeyboard();
