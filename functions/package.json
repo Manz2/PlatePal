@@ -10,7 +10,7 @@
     "logs": "firebase functions:log",
     "test": "tsc -p tsconfig.test.json && vitest run",
     "migrate:rtdb": "node lib/migration/migrate-rtdb-to-firestore.js",
-    "test:emulator": "npm run build && firebase --config ../firebase.json emulators:exec --only firestore,storage,database,auth --project demo-platepal \"node --test test/emulator/*.test.mjs\""
+    "test:emulator": "npm run build && firebase --config ../firebase.json emulators:exec --only firestore,storage,database,auth --project demo-platepal \"node --test --test-concurrency=1 test/emulator/*.test.mjs\""
   },
   "engines": {
     "node": "22"
@@ -28,6 +28,7 @@
     "eslint": "^10.16.0",
     "firebase": "^13.4.0",
     "firebase-functions-test": "^3.5.0",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^4.1.12"

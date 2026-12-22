@@ -13,3 +13,4 @@ Vorlage: [template.md](template.md). Entscheidungen werden nicht umgeschrieben, 
 | [0007](0007-datenumzug-einmalig-mit-kopien.md) | Einmaliger Datenumzug mit Kopien | angenommen |
 | [0008](0008-nur-prod-umgebung.md) | Nur eine Firebase-Umgebung | angenommen |
 | [0009](0009-design-a-teller.md) | Design „A Teller“ ohne Snackbars | angenommen |
+| [0010](0010-umzugsskript-mit-pruefsummen.md) | Umzugsskript mit Prüfsummen und sharp | angenommen |
