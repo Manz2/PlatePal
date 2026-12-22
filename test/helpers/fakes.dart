@@ -132,13 +132,23 @@ class FakeUserProfileRepository implements UserProfileRepository {
 
   final ValueStream<UserProfile?> profile;
 
+  /// Lässt das Speichern scheitern.
+  Failure? writeError;
+
+  /// Bestätigung des Servers, die auf sich warten lässt.
+  Future<void>? serverAck;
+
   @override
   Stream<UserProfile?> watch() => profile.stream;
 
   @override
-  Future<void> setDisplayName(String name) async => profile.value =
-      profile.value?.copyWith(displayName: name) ??
-      UserProfile(displayName: name);
+  Future<void> setDisplayName(String name) async {
+    if (writeError case final error?) throw error;
+    profile.value =
+        profile.value?.copyWith(displayName: name) ??
+        UserProfile(displayName: name);
+    await serverAck;
+  }
 
   @override
   Future<void> setPhoto(String? photoPath) async =>
@@ -168,8 +178,12 @@ class FakeAuthRepository implements AuthRepository {
   final calls = <String>[];
   Failure? error;
 
+  /// Hält Aufrufe an, um den Ladezustand zu prüfen.
+  Future<void>? pending;
+
   Future<void> _call(String name) async {
     calls.add(name);
+    await pending;
     if (error case final error?) throw error;
   }
 

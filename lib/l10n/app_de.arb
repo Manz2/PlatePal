@@ -385,5 +385,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "authVerifyOptionalTitle": "E-Mail bestätigen"
 }

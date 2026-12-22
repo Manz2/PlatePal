@@ -1534,6 +1534,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @authVerifyOptionalTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail bestätigen'**
+  String get authVerifyOptionalTitle;
 }
 
 class _AppLocalizationsDelegate
