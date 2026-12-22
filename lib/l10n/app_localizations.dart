@@ -1534,6 +1534,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @loadFailedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat nicht geklappt'**
+  String get loadFailedTitle;
 }
 
 class _AppLocalizationsDelegate

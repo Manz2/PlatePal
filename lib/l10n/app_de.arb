@@ -385,5 +385,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "loadFailedTitle": "Das hat nicht geklappt"
 }

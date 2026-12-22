@@ -239,5 +239,6 @@
   "editorMissing": "{count, plural, =1{One detail is missing.} other{{count} details are missing.}}",
   "cookFor": "{count, plural, =1{For 1 serving} other{For {count} servings}}",
   "cookTimerMinutes": "{count, plural, =1{Start 1 minute} other{Start {count} minutes}}",
-  "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}"
+  "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "loadFailedTitle": "That didn’t work"
 }
