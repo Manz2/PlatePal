@@ -32,7 +32,7 @@ firebase deploy --project platepal-manz --only functions:recipeImport
 
 Kein Workflow kennt Schlüssel oder erreicht das echte Projekt. GitGuardian meldet das erfundene Passwort des Testkontos in `integration_test/` als Fund. Es gilt nur im Emulator.
 
-Die Flutter-Version steht in allen Workflows und in `codemagic.yaml` und wird überall gemeinsam geändert. `firebase-tools` 16 braucht Java 25, der Android-Build Java 21.
+Die Flutter-Version steht in allen Workflows und in `codemagic.yaml` und wird überall gemeinsam geändert. `firebase-tools` 16 braucht Java 25, der Android-Build Java 21. Codemagic nutzt deshalb für beides Java 21 und `firebase-tools` 14.
 
 ## Release-Builds: Codemagic
 [`codemagic.yaml`](../../codemagic.yaml) baut `ios-testflight` (lädt zu TestFlight hoch) und `android-release` (App Bundle zum Herunterladen). Beide starten nur von Hand. Einrichtung: [release.md](../release.md#einmalig-einrichten).
