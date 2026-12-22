@@ -1523,17 +1523,53 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Für 1 Portion} other{Für {count} Portionen}}'**
   String cookFor(int count);
 
-  /// No description provided for @cookTimerMinutes.
-  ///
-  /// In de, this message translates to:
-  /// **'{count, plural, =1{1 Minute starten} other{{count} Minuten starten}}'**
-  String cookTimerMinutes(int count);
-
   /// No description provided for @minutes.
   ///
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @hours.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Stunde} other{{count} Stunden}}'**
+  String hours(int count);
+
+  /// No description provided for @seconds.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Sekunde} other{{count} Sekunden}}'**
+  String seconds(int count);
+
+  /// No description provided for @cookTimerStartFor.
+  ///
+  /// In de, this message translates to:
+  /// **'{duration} starten'**
+  String cookTimerStartFor(String duration);
+
+  /// No description provided for @cookTimerRemaining.
+  ///
+  /// In de, this message translates to:
+  /// **'Timer, noch {time}'**
+  String cookTimerRemaining(String time);
+
+  /// No description provided for @cookNoSteps.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Rezept hat noch keine Schritte.'**
+  String get cookNoSteps;
+
+  /// No description provided for @recipeLinkFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Seite lässt sich nicht öffnen.'**
+  String get recipeLinkFailed;
+
+  /// No description provided for @recipePhotosEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier gibt es keine Bilder.'**
+  String get recipePhotosEmpty;
 }
 
 class _AppLocalizationsDelegate

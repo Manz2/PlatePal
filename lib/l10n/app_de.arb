@@ -370,14 +370,6 @@
       }
     }
   },
-  "cookTimerMinutes": "{count, plural, =1{1 Minute starten} other{{count} Minuten starten}}",
-  "@cookTimerMinutes": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "minutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
   "@minutes": {
     "placeholders": {
@@ -385,5 +377,40 @@
         "type": "int"
       }
     }
-  }
+  },
+  "hours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{count, plural, =1{1 Sekunde} other{{count} Sekunden}}",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookTimerStartFor": "{duration} starten",
+  "@cookTimerStartFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookTimerRemaining": "Timer, noch {time}",
+  "@cookTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookNoSteps": "Dieses Rezept hat noch keine Schritte.",
+  "recipeLinkFailed": "Die Seite lässt sich nicht öffnen.",
+  "recipePhotosEmpty": "Hier gibt es keine Bilder."
 }
