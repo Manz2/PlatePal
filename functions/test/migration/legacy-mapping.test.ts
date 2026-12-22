@@ -93,6 +93,14 @@ describe("Rezept", () => {
     expect(mapRecipe("a", pushId, value, [bucket]).issues[0]?.code).toBe("recipeBroken");
   });
 
+  it("lässt Links weg, an denen die Regeln jede Änderung scheitern ließen", () => {
+    const link = (length: number) => `https://example.com/${"a".repeat(length - 20)}`;
+    expect(recipe(legacy({ webURL: link(2000) })).fields.sourceUrl).toBe(link(2000));
+    const tooLong = recipe(legacy({ webURL: link(2001) }));
+    expect(tooLong.fields.sourceUrl).toBeNull();
+    expect(tooLong.codes).toContain("sourceUrlInvalid");
+  });
+
   it("ergänzt https bei nackten Adressen", () => {
     expect(recipe(legacy({ webURL: "www.example.com/a" })).fields.sourceUrl).toBe("https://www.example.com/a");
   });

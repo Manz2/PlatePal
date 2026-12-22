@@ -1,0 +1,129 @@
+# Durchlauf der echten App auf einem Android-Emulator gegen die Firebase
+# Emulator Suite (Auth, Firestore, Storage). Erreicht weder Prod noch die KI.
+# Doku: docs/architecture/09-testing.md#durchlauf-im-emulator
+name: Integration
+
+on:
+  pull_request:
+    branches: [main]
+    # Als Pflicht-Check bliebe ein reiner Doku-PR auf „ausstehend“; dann
+    # paths-ignore entfernen.
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Gilt auch für den Schlüssel des AVD-Caches.
+  API_LEVEL: 34
+  PROFILE: pixel_5
+
+jobs:
+  android:
+    name: Durchlauf (Android-Emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+
+      # firebase-tools 16 braucht Java 25, Gradle und das Android-SDK Java 21.
+      # Die letzte Version ist der Standard; run_android.sh nimmt Java 25 nur
+      # für die Firebase-Emulatoren.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+          cache: gradle
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Emulator-Downloads cachen
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ runner.os }}-16-${{ hashFiles('firebase.json') }}
+          restore-keys: firebase-emulators-${{ runner.os }}-16-
+
+      - name: Firebase CLI installieren
+        run: npm install -g firebase-tools@16
+
+      # Vor dem Emulator bauen: Gradle braucht den Speicher für sich, und
+      # Fehler beim Bauen zeigen sich früher.
+      - name: App mit dem Test bauen
+        run: flutter build apk --debug --target-platform android-x64 --target integration_test/app_test.dart
+
+      # Hardwarebeschleunigung für den Android-Emulator (KVM) freischalten.
+      - name: KVM aktivieren
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: AVD-Cache
+        id: avd-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ env.API_LEVEL }}-${{ env.PROFILE }}-v1
+
+      - name: AVD erstellen und Snapshot erzeugen
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ env.PROFILE }}
+          force-avd-creation: false
+          enable-hw-keyboard: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "AVD-Snapshot erzeugt"
+
+      - name: Durchlauf
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ env.PROFILE }}
+          force-avd-creation: false
+          # Ohne Bildschirmtastatur, sie macht das Tippen im Test unzuverlässig.
+          enable-hw-keyboard: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash integration_test/run_android.sh
+
+      - name: Bildschirmfotos hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: build/screenshots/
+          if-no-files-found: warn
+
+      - name: Protokolle hochladen
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-logs
+          path: build/integration-logs/
+          if-no-files-found: ignore

@@ -154,7 +154,8 @@ export async function runCleanup({
     try {
       if (folder.kind === "import") {
         for (const file of folder.files) {
-          if (ageMs(file, now) < IMPORT_MS) continue;
+          // Umgekehrt formuliert, damit ein unbekanntes Alter (NaN) nichts löscht.
+          if (!(ageMs(file, now) >= IMPORT_MS)) continue;
           await file.delete({ ignoreNotFound: true });
           report.importsDeleted += 1;
         }

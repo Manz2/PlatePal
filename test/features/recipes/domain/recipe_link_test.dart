@@ -15,6 +15,14 @@ void main() {
     });
   }
 
+  test('höchstens 2.000 Zeichen, mehr lehnt der Server ab', () {
+    String link(int length) => 'https://beispiel.de/'.padRight(length, 'a');
+    expect(parseWebLink(link(2000)), isNotNull);
+    expect(parseWebLink(link(2001)), isNull);
+    // Die ergänzte Adresse zählt, nicht die Eingabe.
+    expect(parseWebLink('beispiel.de/'.padRight(1995, 'a')), isNull);
+  });
+
   for (final input in const [
     '',
     'pizza',

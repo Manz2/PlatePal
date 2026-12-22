@@ -94,11 +94,13 @@ class AccountActions extends _$AccountActions {
     try {
       final images = ref.read(imageStoreProvider);
       await auth.reauthenticate(uid: uid, password: password);
+      // Vor dem Schließen der Sitzung: Scheitert das Löschen, bleibt der Screen
+      // stehen und zeigt den Fehler.
+      await auth.deleteAccount(uid);
       final closing = ref.read(sessionClosingProvider.notifier);
       closing.set(closing: true);
       try {
         await Future<void>.delayed(Duration.zero);
-        await auth.deleteAccount(uid);
         await _clearDevice(images, logger);
         await _waitUntilSignedOut(logger);
       } finally {

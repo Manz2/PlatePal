@@ -7,6 +7,7 @@ type LegacyData = Record<string, unknown>;
 /** Grenzen aus docs/architecture/03-data-model.md. */
 export const limits = {
   displayName: 60, title: 200, description: 2000, ingredients: 200, steps: 200, attachments: 8,
+  sourceUrl: 2000,
 };
 export const untitled = "Ohne Titel";
 
@@ -154,7 +155,9 @@ function sourceUrl(value: unknown): string | null | undefined {
   const raw = text(value).trim();
   if (!raw) return null;
   const candidate = /^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(raw) ? `https://${raw}` : raw;
-  return /^https?:\/\//i.test(candidate) && URL.canParse(candidate) ? candidate : undefined;
+  // Zu lang würde die Regel jede spätere Änderung am Rezept ablehnen.
+  const valid = /^https?:\/\//i.test(candidate) && URL.canParse(candidate) && candidate.length <= limits.sourceUrl;
+  return valid ? candidate : undefined;
 }
 
 /** Übersetzt ein altes Rezept oder liefert nur Auffälligkeiten, wenn nichts zu retten ist. */

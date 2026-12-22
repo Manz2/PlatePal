@@ -18,6 +18,7 @@ class _Auth extends FakeAuthRepository {
   final List<String> log;
   Failure? signOutError;
   Failure? reauthError;
+  Failure? deleteError;
 
   @override
   Future<void> reauthenticate({
@@ -37,6 +38,7 @@ class _Auth extends FakeAuthRepository {
 
   @override
   Future<void> deleteAccount(String uid) async {
+    if (deleteError case final error?) throw error;
     log.add('delete');
     user.value = null;
   }
@@ -169,6 +171,19 @@ void main() {
     expect(log, ['reauthenticate a', 'delete', 'clear', 'clearImages']);
     expect(uidWhileClearing, isNull);
     expect(container.read(currentUidProvider), isNull);
+  });
+
+  test('a failed deletion never closes the session', () async {
+    auth.deleteError = const Failure.network();
+    final uids = <String?>[];
+    container.listen(currentUidProvider, (_, uid) => uids.add(uid));
+
+    final failure = await actions().deleteAccount('secret');
+    await pumpEventQueue();
+
+    expect(failure, const Failure.network());
+    expect(log, ['reauthenticate a']);
+    expect(uids, isEmpty);
   });
 
   test('a wrong password deletes nothing', () async {

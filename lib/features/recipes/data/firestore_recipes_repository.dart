@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../core/error/app_logger.dart';
+import '../../../core/firebase/confirmed_by_server.dart';
 import '../../../core/firebase/firestore_converter.dart';
 import '../../../core/firebase/firestore_operation.dart';
 import '../domain/recipe.dart';
@@ -23,11 +24,18 @@ final class FirestoreRecipesRepository implements RecipesRepository {
 
   @override
   Stream<List<Recipe>> watchAll() => firestoreStream(
-    () => _recipes
-        // Erst mit den Metadaten verschwindet `hasPendingWrites` wieder.
-        .snapshots(includeMetadataChanges: true)
-        .map(_readAll)
-        .distinct(listEquals),
+    () => confirmedByServer(
+      _recipes
+          // Erst mit den Metadaten verschwindet `hasPendingWrites` wieder.
+          .snapshots(includeMetadataChanges: true)
+          .map(
+            (snapshot) => (
+              value: _readAll(snapshot),
+              isEmpty: snapshot.docs.isEmpty,
+              isFromCache: snapshot.metadata.isFromCache,
+            ),
+          ),
+    ).distinct(listEquals),
   );
 
   @override

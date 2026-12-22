@@ -33,3 +33,12 @@ it("fasst nichts an, wenn die Rezepte nicht lesbar sind", async () => {
   expect(remove).not.toHaveBeenCalled();
   expect(setMetadata).not.toHaveBeenCalled();
 });
+
+it("löscht kein Importfoto, dessen Alter unbekannt ist", async () => {
+  const remove = vi.fn();
+  const file = { name: "users/u/imports/i/0.jpg", metadata: {}, delete: remove };
+  const bucket = { getFiles: () => Promise.resolve([[file], null]) } as unknown as Bucket;
+  const report = await runCleanup({ bucket, firestore: {} as unknown as Firestore, now: new Date() });
+  expect(report).toMatchObject({ importsDeleted: 0, failed: 0 });
+  expect(remove).not.toHaveBeenCalled();
+});

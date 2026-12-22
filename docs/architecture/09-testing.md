@@ -9,6 +9,7 @@
 | Provider | Aktionen, Kontowechsel, `appGate` | `ProviderContainer.test` | `test/features/<feature>/application`, `test/app` |
 | Widget | Screens über die echte App | `AppHarness` | `test/features/<feature>/presentation` |
 | Bildvergleich | Aussehen hell und dunkel | `*_golden_test.dart`, `@Tags(['golden'])` | neben dem Screen-Test |
+| Durchlauf | Ganze App vom neuen Konto bis zum Löschen | Android-Emulator, Firebase-Emulatoren | `integration_test/` |
 | Architektur | Importgrenzen | `test/architecture_test.dart` | `test/` |
 
 ## Konventionen
@@ -25,9 +26,24 @@
 - **Profil:** leerer Cache, Antwort des Servers, Zeitüberschreitung.
 - **KI-Import:** Aufräumen bei Fehlern, jeder Fehlercode des Vertrags.
 
+## Durchlauf im Emulator
+`integration_test/app_test.dart` bedient die echte App auf einem Android-Emulator, in GitHub Actions über [`integration.yml`](../../.github/workflows/integration.yml). Auth, Firestore und Storage laufen in den Firebase-Emulatoren (`demo-platepal`) mit den echten Regeln, Bilder werden wirklich verkleinert und hochgeladen. Nach dem Speichern prüft der Test auf dem Server, nicht im Cache.
+
+- **Ersetzt sind nur** die KI (feste Antwort), Kamera und Galerie (festes Foto) und Crashlytics. App Check bleibt aus.
+- **Nicht dabei:** Functions. `onUserDeleted` und `recipeImport` haben eigene Emulator-Tests in `functions/`.
+- **Schritte** stehen in `integration_test/support/walkthrough.dart`. `test/integration/walkthrough_test.dart` geht denselben Weg mit Fakes, deshalb fallen geänderte Texte und Knöpfe schon in `flutter test` auf.
+- **Firebase** startet im Test als eigene App mit Demo-Werten (`support/emulator_firebase.dart`), ohne `bootstrap.dart` und ohne `google-services.json`. Eine Standard-App gibt es dann nicht: Neuer Code holt Firebase nur über die Provider aus `core/firebase`.
+- **Ergebnis:** Artefakt `screenshots`, bei Fehlern dazu `integration-logs` mit logcat.
+
+Lokal mit laufendem Android-Emulator, Java 25 für die Firebase CLI 16 in `JAVA_HOME_25_X64` und Java 21 in `JAVA_HOME_21_X64`:
+```bash
+flutter build apk --debug --target integration_test/app_test.dart
+integration_test/run_android.sh
+```
+
 ## Grenzen
 - `fake_cloud_firestore` kennt weder Offline-Betrieb noch `hasPendingWrites` oder Rules.
-- Verkleinern, EXIF-Drehung und die Storage-Anbindung laufen nur auf einem Gerät.
+- Verkleinern und die Storage-Anbindung laufen nur auf einem Gerät, also im Durchlauf. Die EXIF-Drehung prüft kein Test.
 
 ## Ausführen
 ```bash
