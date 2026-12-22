@@ -843,20 +843,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get importFailedTitle => 'Das hat nicht geklappt';
+  String get languageGerman => 'Deutsch';
 
   @override
-  String get importPhotoPreview => 'Dein Foto';
+  String get languageEnglish => 'English';
 
   @override
-  String get photoAccessDenied =>
-      'PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.';
-
-  @override
-  String get editorErrorIngredientName => 'Schreib dazu, welche Zutat das ist.';
-
-  @override
-  String editorPhotoLabel(int index) {
-    return 'Bild $index';
-  }
+  String get authErrorPassword =>
+      'Das Passwort stimmt nicht. Versuch es noch mal.';
 }

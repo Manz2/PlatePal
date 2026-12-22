@@ -8,17 +8,17 @@ part of 'router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Fasst Mindestversion, Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
+/// Fasst Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
 
 @ProviderFor(appGate)
 final appGateProvider = AppGateProvider._();
 
-/// Fasst Mindestversion, Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
+/// Fasst Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
 
 final class AppGateProvider
     extends $FunctionalProvider<AppGate, AppGate, AppGate>
     with $Provider<AppGate> {
-  /// Fasst Mindestversion, Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
+  /// Fasst Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
   AppGateProvider._()
     : super(
         from: null,
@@ -52,7 +52,7 @@ final class AppGateProvider
   }
 }
 
-String _$appGateHash() => r'65e375cddf8b2e8312275bd193d878f28640c1c8';
+String _$appGateHash() => r'5715cac18609c38da14907e4a87e8f7f32552ccb';
 
 @ProviderFor(router)
 final routerProvider = RouterProvider._();

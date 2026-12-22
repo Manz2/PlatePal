@@ -287,5 +287,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "languageGerman": "Deutsch",
+  "languageEnglish": "English",
+  "authErrorPassword": "That password isn’t right. Try again."
 }

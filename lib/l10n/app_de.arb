@@ -426,5 +426,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "languageGerman": "Deutsch",
+  "languageEnglish": "English",
+  "authErrorPassword": "Das Passwort stimmt nicht. Versuch es noch mal."
 }

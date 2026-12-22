@@ -836,20 +836,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importFailedTitle => 'That didn’t work';
+  String get languageGerman => 'Deutsch';
 
   @override
-  String get importPhotoPreview => 'Your photo';
+  String get languageEnglish => 'English';
 
   @override
-  String get photoAccessDenied =>
-      'PlatePal can’t use the camera or your photos. Allow it in your phone’s settings.';
-
-  @override
-  String get editorErrorIngredientName => 'Add which ingredient this is.';
-
-  @override
-  String editorPhotoLabel(int index) {
-    return 'Picture $index';
-  }
+  String get authErrorPassword => 'That password isn’t right. Try again.';
 }
