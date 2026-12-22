@@ -52,7 +52,7 @@ final class AppGateProvider
   }
 }
 
-String _$appGateHash() => r'c577b8eb7bd41d44420e9b052ce58039c2e2e57e';
+String _$appGateHash() => r'5715cac18609c38da14907e4a87e8f7f32552ccb';
 
 @ProviderFor(router)
 final routerProvider = RouterProvider._();

@@ -841,4 +841,14 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get authErrorPassword =>
+      'Das Passwort stimmt nicht. Versuch es noch mal.';
 }

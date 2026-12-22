@@ -1534,6 +1534,24 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @languageGerman.
+  ///
+  /// In de, this message translates to:
+  /// **'Deutsch'**
+  String get languageGerman;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In de, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @authErrorPassword.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Passwort stimmt nicht. Versuch es noch mal.'**
+  String get authErrorPassword;
 }
 
 class _AppLocalizationsDelegate

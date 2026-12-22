@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../features/auth/application/auth_providers.dart';
 import '../features/auth/application/email_verification.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/password_reset_screen.dart';
@@ -45,11 +46,15 @@ AppGate appGate(Ref ref) {
     case AuthDestination.verifyRequired || AuthDestination.verifyOptional:
       return AppGate.verifyEmail;
     case AuthDestination.verifyPrompted || AuthDestination.home:
+      // Beim Abmelden liefert das Profil `null`; das führt nicht zum Namen.
+      if (ref.watch(sessionClosingProvider)) return AppGate.app;
       final profile = ref.watch(userProfileProvider);
       // Ohne Netz und ohne Cache darf das Profil die App nicht sperren.
       if (profile.hasError) return AppGate.app;
       if (!profile.hasValue) return AppGate.splash;
-      return profile.value == null ? AppGate.name : AppGate.app;
+      if (profile.value != null) return AppGate.app;
+      // Ein altes `null` zählt nicht, solange neu geladen wird.
+      return profile.isLoading ? AppGate.splash : AppGate.name;
   }
 }
 
