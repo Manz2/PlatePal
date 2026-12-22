@@ -1,0 +1,21 @@
+{
+  "title": "Omas Kartoffelsuppe",
+  "description": "Schmeckt am nächsten Tag noch besser.",
+  "servings": 4,
+  "totalMinutes": 45,
+  "ingredients": [
+    { "name": "Kartoffeln, mehlig", "quantity": 1, "unit": "kg", "rawAmount": "1 kg", "uncertain": false },
+    { "name": "Zwiebel", "quantity": 1, "unit": null, "rawAmount": "1", "uncertain": false },
+    { "name": "Majoran, getrocknet", "quantity": 1.5, "unit": "TL", "rawAmount": "1 1/2 TL", "uncertain": true },
+    { "name": "Knoblauch", "quantity": null, "unit": "Zehen", "rawAmount": "2-3 Zehen", "uncertain": false },
+    { "name": "Gemüsebrühe", "quantity": 1.25, "unit": "l", "rawAmount": "1 1/4 l", "uncertain": false },
+    { "name": "Salz und Pfeffer", "quantity": null, "unit": null, "rawAmount": "", "uncertain": false }
+  ],
+  "steps": [
+    { "text": "Kartoffeln schälen und würfeln. Zwiebel und Knoblauch fein hacken.", "uncertain": false },
+    { "text": "Zwiebel und Knoblauch anschwitzen, Kartoffeln und Brühe zugeben und 25 Minuten kochen.", "uncertain": false },
+    { "text": "Mit Majoran würzen und grob stampfen.", "uncertain": true }
+  ],
+  "diets": ["vegetarian"],
+  "sourceUrl": null
+}

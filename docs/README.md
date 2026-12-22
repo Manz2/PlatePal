@@ -5,6 +5,7 @@
 | [Umbauplan](refactoring-plan.md) | Umbau zu 3.0.0: Ziel, Phasen, Stand |
 | [Architektur](architecture/README.md) | Wie die App aufgebaut ist |
 | [Entscheidungen (ADRs)](adr/README.md) | Warum etwas so gebaut ist |
+| [Release](release.md) | Einrichtung, Stichtag und Veröffentlichung |
 | [Mockups](mockups/) | Design „A Teller“: Hauptscreens, Zustände, dunkler Modus |
 
 ## Konventionen

@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Vertrag: docs/architecture/03-data-model.md#cloud-storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isImage() {
+      return request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp']
+        && request.resource.size > 0
+        && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    match /users/{uid}/recipes/{recipeId}/{file} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isImage();
+    }
+
+    match /users/{uid}/profile/{file} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isImage();
+    }
+
+    match /users/{uid}/imports/{importId}/{file} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isImage();
+    }
+  }
+}

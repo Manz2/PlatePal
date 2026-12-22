@@ -156,7 +156,7 @@ Der Stack ist derselbe wie in Movies. Die Versionen sind die am 22. Dezember 202
 | KI | OpenAI aus der App, OCR auf dem Gerät | Gemini über Vertex AI, hinter einer Function | Die Anbindung läuft in Movies schon, ohne API-Schlüssel. Ein Bildmodell liest auch Handschrift (Issue #43). |
 | Modelle | Freezed 2 | Freezed 4 | Bleibt, aber mit echten Typen statt `dynamic`. |
 | Übersetzung | flutter\_i18n mit Text-Schlüsseln | `gen_l10n` von Flutter | Fehlende Texte fallen beim Bauen auf, nicht beim Nutzer. |
-| Absicherung | keine | App Check, Crashlytics | Fremde Zugriffe und Abstürze werden sichtbar. App Check beobachtet wie in Movies nur und sperrt nicht. |
+| Absicherung | keine | App Check, Crashlytics | Fremde Zugriffe und Abstürze werden sichtbar. App Check sperrt den KI-Import für fremde Clients, bei Firestore und Storage beobachtet er zunächst nur. |
 | Prüfungen | keine im Repository | GitHub Actions, Codemagic für Releases | Aufteilung wie in Movies. |
 
 ### Bewusst verworfen
@@ -327,17 +327,17 @@ Die alte App kann nach dem Umzug nichts mehr speichern, und sie meldet das nicht
 
 ## Fahrplan
 
-Es gibt genau ein Release, und zwar 3.0.0 am Ende von Phase 4. Die Phasen davor sind Bauabschnitte, jeder mit einer prüfbaren Bedingung. Zuerst wird `v2.4.0` in `main` gemergt, damit die Arbeit daran und ihr Verlauf erhalten bleiben. Ein Probe-Merge zeigt nur einen Konflikt, in der pubspec.yaml. Dieser Stand bekommt den Tag `legacy-2.4.0`. Danach startet `main` nur noch die neue App, und der alte Code dient bis Phase 4 zum Nachschlagen. Übergangslösungen zwischen alt und neu werden nicht gebaut.
+Es gibt genau ein Release, und zwar 3.0.0 am Ende von Phase 4. Die Phasen davor sind Bauabschnitte, jeder mit einer prüfbaren Bedingung. Zuerst wird `v2.4.0` in `main` gemergt, damit die Arbeit daran und ihr Verlauf erhalten bleiben. Ein Probe-Merge zeigt nur einen Konflikt, in der pubspec.yaml. Dieser Stand ist der Commit `b2bcddf`. Danach startet `main` nur noch die neue App, und der alte Code dient bis Phase 4 zum Nachschlagen. Übergangslösungen zwischen alt und neu werden nicht gebaut.
 
 ## Stand
 
 | Phase | Inhalt | Stand |
 | --- | --- | --- |
 | 0 | Firebase-Tarif, aktive Regeln und Sicherung klären | Tarif geklärt (Blaze), Rest offen |
-| 1 | `v2.4.0` mergen, Tag `legacy-2.4.0`, neues Fundament mit CI | in Arbeit |
-| 2 | Firestore, Regeln, Repositories, Bilder, KI-Import, Umzugsskript | offen |
-| 3 | Oberfläche „A Teller“ Screen für Screen | offen |
-| 4 | Test auf echten Geräten, Store-Prüfung, Datenumzug, Release 3.0.0 | offen |
+| 1 | `v2.4.0` mergen (`b2bcddf`), neues Fundament mit CI | fertig |
+| 2 | Firestore, Regeln, Repositories, Bilder, KI-Import, Umzugsskript | gebaut und im Emulator getestet, nicht deployt |
+| 3 | Oberfläche „A Teller“ Screen für Screen | fertig |
+| 4 | Test auf echten Geräten, Store-Prüfung, Datenumzug, Release 3.0.0 | offen, Ablauf in [release.md](release.md) |
 | 5 | Ausbau nach 3.0.0: Teilen, Benachrichtigungen, erzeugte Bilder | offen |
 
 ### Offene Issues und ihre Phase

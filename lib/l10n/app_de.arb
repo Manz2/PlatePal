@@ -1,0 +1,433 @@
+{
+  "@@locale": "de",
+  "appTitle": "PlatePal",
+  "loading": "Lädt",
+  "back": "Zurück",
+  "close": "Schließen",
+  "cancel": "Abbrechen",
+  "retry": "Noch mal versuchen",
+  "undo": "Rückgängig",
+  "errorNetwork": "Kein Netz. Prüf die Verbindung und versuch es noch mal.",
+  "errorUnexpected": "Da ist etwas schiefgelaufen. Versuch es noch mal.",
+  "errorPermission": "Das ist für dieses Konto nicht erlaubt.",
+  "errorSaveFailed": "Die letzte Änderung konnte nicht gespeichert werden.",
+  "navLabel": "Hauptmenü",
+  "navToday": "Heute",
+  "navRecipes": "Rezepte",
+  "navNew": "Neu",
+  "navFavorites": "Favoriten",
+  "navProfile": "Profil",
+  "authTagline": "Alle Rezepte an einem Ort.",
+  "authEmail": "E-Mail",
+  "authPassword": "Passwort",
+  "authShowPassword": "Passwort anzeigen",
+  "authHidePassword": "Passwort verbergen",
+  "authLogin": "Anmelden",
+  "authForgotPassword": "Passwort vergessen?",
+  "authRegisterPrompt": "Neu hier? Konto anlegen",
+  "authRegisterTitle": "Konto anlegen",
+  "authRegisterIntro": "Kocht ihr zusammen? Dann reicht ein Konto für alle. Meldet euch einfach mit denselben Daten an.",
+  "authPasswordHint": "Mindestens 6 Zeichen",
+  "authRegister": "Konto anlegen",
+  "authEmailRequired": "Gib deine E-Mail-Adresse ein.",
+  "authPasswordRequired": "Gib dein Passwort ein.",
+  "authErrorTitle": "Das hat nicht geklappt.",
+  "authErrorCredentials": "E-Mail oder Passwort stimmen nicht. Prüf beides und versuch es noch mal.",
+  "authErrorInvalidEmail": "Diese E-Mail-Adresse ist nicht gültig.",
+  "authErrorEmailInUse": "Zu dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich damit an.",
+  "authErrorWeakPassword": "Das Passwort ist zu kurz. Nimm mindestens 6 Zeichen.",
+  "authErrorTooManyRequests": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch mal.",
+  "authErrorUserDisabled": "Dieses Konto ist gesperrt.",
+  "authErrorSession": "Deine Anmeldung ist abgelaufen. Melde dich neu an.",
+  "authErrorGeneric": "Die Anmeldung hat nicht geklappt. Versuch es noch mal.",
+  "authResetTitle": "Passwort vergessen?",
+  "authResetIntro": "Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.",
+  "authResetSend": "Link schicken",
+  "authInboxTitle": "Schau in dein Postfach",
+  "authResetSent": "Gibt es zu dieser Adresse ein Konto, ist der Link gleich da. Sieh auch im Spam nach.",
+  "authResend": "Noch mal schicken",
+  "authToLogin": "Zur Anmeldung",
+  "authVerifyRequired": "Tipp auf den Link in der E-Mail von uns. Danach geht es hier weiter.",
+  "authVerifyOptional": "Bestätige deine E-Mail-Adresse, damit du dein Passwort später zurücksetzen kannst. Tipp unten, dann schicken wir dir den Link.",
+  "authVerifyDone": "Ich habe bestätigt",
+  "authVerifyResend": "E-Mail noch mal schicken",
+  "authVerifySend": "E-Mail schicken",
+  "authVerifyLater": "Später",
+  "authVerifySent": "Die E-Mail ist unterwegs.",
+  "authStillUnverified": "Deine Adresse ist noch nicht bestätigt. Tipp zuerst auf den Link in der E-Mail.",
+  "nameTitle": "Wie heißt du?",
+  "nameIntro": "Der Name steht im Profil. Teilt ihr euch das Konto, nehmt einen gemeinsamen.",
+  "nameLabel": "Dein Name",
+  "nameRequired": "Gib einen Namen ein.",
+  "nameContinue": "Los geht’s",
+  "nameEditTitle": "Name ändern",
+  "nameSave": "Speichern",
+  "updateTitle": "Zeit für ein Update",
+  "updateMessage": "Diese Version von PlatePal ist zu alt. Lade die neue aus dem Store.",
+  "updateAction": "Zum Store",
+  "todayTitle": "Was gibt’s heute?",
+  "todayCook": "Das koch ich",
+  "todayOther": "Was anderes",
+  "todayEmptyPlate": "Noch nichts auf dem Teller",
+  "todayEmptyMessage": "Fotografier dein erstes Rezept oder hol dir eins aus dem Netz.",
+  "todayEmptyPhoto": "Rezept abfotografieren",
+  "todayEmptyLink": "Link einfügen",
+  "offlineTitle": "Kein Netz in der Küche",
+  "offlineMessage": "Deine Rezepte konnten nicht geladen werden. Prüf die Verbindung und versuch es noch mal.",
+  "offlineRetry": "Noch mal laden",
+  "recipesTitle": "Alle Rezepte",
+  "recipesSearchHint": "Gericht oder Zutat",
+  "recipesSearchLabel": "Rezepte suchen",
+  "recipesFilter": "Filter",
+  "recipesFilterActive": "Filter, {count} aktiv",
+  "@recipesFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterTitle": "Was darf’s sein?",
+  "recipesFilterClose": "Filter schließen",
+  "recipesSort": "Sortieren",
+  "recipesSortNewest": "Neueste zuerst",
+  "recipesSortTitle": "A bis Z",
+  "recipesFilterApply": "Rezepte zeigen",
+  "recipesNothingFound": "Nichts gefunden",
+  "recipesNoMatch": "„{query}“ hast du noch nicht.",
+  "@recipesNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesNoFilterMatch": "Zu diesem Filter passt kein Rezept.",
+  "recipesCreateQuery": "{query} anlegen",
+  "@recipesCreateQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesClearSearch": "Suche löschen",
+  "recipesClearFilter": "Filter löschen",
+  "recipesEmpty": "Hier stehen bald deine Rezepte.",
+  "recipesEmptyAction": "Erstes Rezept anlegen",
+  "recipesDeleted": "{title} ist gelöscht.",
+  "@recipesDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dietVegan": "Vegan",
+  "dietVegetarian": "Vegetarisch",
+  "dietGlutenFree": "Glutenfrei",
+  "pendingWaiting": "Wartet auf Netz",
+  "pendingTitle": "Noch nicht übertragen",
+  "pendingMessage": "Alles ist auf deinem Handy gespeichert. Sobald du Netz hast, wird es von selbst übertragen.",
+  "pendingRecipe": "Rezept geändert",
+  "pendingPhotos": "Bilder fehlen noch",
+  "pendingOk": "Alles klar",
+  "recipeSavedPending": "Gespeichert, wartet auf Netz",
+  "recipeAddFavorite": "Zu Favoriten",
+  "recipeRemoveFavorite": "Favorit entfernen",
+  "recipeMenu": "Bearbeiten oder löschen",
+  "recipeEdit": "Bearbeiten",
+  "recipeDelete": "Löschen",
+  "recipeDeleteTitle": "{title} löschen?",
+  "@recipeDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDeleteMessage": "Es verschwindet auf allen Geräten mit diesem Konto.",
+  "recipeDeleteConfirm": "Rezept löschen",
+  "recipeKeep": "Behalten",
+  "recipeIngredients": "Zutaten",
+  "recipeSteps": "Zubereitung",
+  "recipePhotos": "Fotos und Zettel",
+  "recipeOpenSource": "Zur Webseite",
+  "recipeCookNow": "Jetzt kochen",
+  "recipeNotFound": "Dieses Rezept gibt es nicht mehr.",
+  "recipeToList": "Zu allen Rezepten",
+  "recipePhotoLabel": "Bild {index} ansehen",
+  "@recipePhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "portionsLess": "Eine Portion weniger",
+  "portionsMore": "Eine Portion mehr",
+  "photoPosition": "Bild {index} von {total}",
+  "@photoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookClose": "Kochen beenden",
+  "cookStep": "Schritt {index} von {total}",
+  "@cookStep": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookNext": "Weiter",
+  "cookPrevious": "Schritt zurück",
+  "cookDone": "Fertig",
+  "cookAllIngredients": "Alle Zutaten",
+  "cookTimerSet": "Timer stellen",
+  "cookTimerStop": "Timer stoppen",
+  "cookTimerDone": "Zeit ist um",
+  "cookTimerStart": "Los",
+  "cookTimerLess": "Eine Minute weniger",
+  "cookTimerMore": "Eine Minute mehr",
+  "newTitle": "Neues Rezept",
+  "newPhoto": "Rezept abfotografieren",
+  "newPhotoHint": "Kochbuch, Zettel oder Screenshot. Die KI tippt es für dich ab.",
+  "newGallery": "Bild aus der Galerie",
+  "newLink": "Link einfügen",
+  "newWrite": "Selbst schreiben",
+  "importPhotoTitle": "Dein Rezept wird abgetippt",
+  "importPhotoMessage": "Das dauert ungefähr 30 Sekunden. Du kannst danach alles noch ändern.",
+  "importLinkTitle": "Rezept aus dem Netz",
+  "importLinkIntro": "Kopier die Adresse der Rezeptseite und füg sie hier ein.",
+  "importLinkLabel": "Link zum Rezept",
+  "importLinkInvalid": "Das ist kein gültiger Link. Er beginnt mit https://.",
+  "importLinkAction": "Rezept holen",
+  "importLinkRunning": "Dein Rezept wird geholt",
+  "importLinkRunningMessage": "Danach kannst du alles noch prüfen und ändern.",
+  "importPhotoFailedTitle": "Das war nicht zu lesen",
+  "importPhotoFailedMessage": "Leg den Zettel flach hin, mach Licht an und fotografier von oben. Dann klappt es meistens.",
+  "importPhotoAgain": "Neues Foto machen",
+  "importLinkFailedTitle": "Hier steht kein Rezept",
+  "importLinkFailedMessage": "Auf der Seite war kein Rezept zu finden. Prüf den Link oder mach einen Screenshot, den kann die KI auch lesen.",
+  "importLinkUnreachableTitle": "Die Seite öffnet sich nicht",
+  "importLinkUnreachableMessage": "Prüf den Link oder mach einen Screenshot, den kann die KI auch lesen.",
+  "importLinkChange": "Link ändern",
+  "importLinkScreenshot": "Screenshot auswählen",
+  "importQuotaTitle": "Für heute ist Schluss",
+  "importQuotaMessage": "Heute hat die KI schon genug Rezepte gelesen. Morgen geht es weiter, selbst schreiben geht immer.",
+  "importUnavailableTitle": "Die KI macht gerade Pause",
+  "importUnavailableMessage": "Versuch es in ein paar Minuten noch mal oder schreib das Rezept selbst.",
+  "importOfflineTitle": "Dafür brauchst du Netz",
+  "editorNewTitle": "Neues Rezept",
+  "editorEditTitle": "Rezept bearbeiten",
+  "editorReviewTitle": "Rezept prüfen",
+  "editorReviewNotice": "Markierte Stellen waren schwer zu lesen. Schau sie dir kurz an.",
+  "editorUncertain": "Bitte prüfen",
+  "editorAddCover": "Foto hinzufügen",
+  "editorChangeCover": "Foto ändern",
+  "editorRemoveCover": "Foto entfernen",
+  "editorTakePhoto": "Foto machen",
+  "editorPickPhoto": "Aus der Galerie",
+  "editorName": "Name",
+  "editorNameHint": "Zum Beispiel Lasagne",
+  "editorDescription": "Kurz beschrieben",
+  "editorServings": "Reicht für",
+  "editorServingsUnknown": "Keine Angabe",
+  "editorMinutes": "Dauer in Minuten",
+  "editorIngredients": "Zutaten",
+  "editorIngredient": "Zutat",
+  "editorIngredientName": "Zutat {index}",
+  "@editorIngredientName": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "editorAmount": "Menge",
+  "editorRemoveIngredient": "Zutat {index} entfernen",
+  "@editorRemoveIngredient": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "editorSteps": "Zubereitung",
+  "editorStep": "Schritt",
+  "editorStepName": "Schritt {index}",
+  "@editorStepName": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "editorRemoveStep": "Schritt {index} entfernen",
+  "@editorRemoveStep": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "editorMove": "Verschieben",
+  "editorDiets": "Passt für",
+  "editorLink": "Link (wenn du magst)",
+  "editorPhotos": "Fotos und Zettel",
+  "editorPhotosHint": "Bis zu 8 Bilder",
+  "editorAddPhoto": "Bild hinzufügen",
+  "editorRemovePhoto": "Bild {index} entfernen",
+  "@editorRemovePhoto": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "editorSave": "Speichern",
+  "editorErrorName": "Gib dem Rezept einen Namen.",
+  "editorErrorIngredients": "Trag mindestens eine Zutat ein.",
+  "editorErrorSteps": "Beschreib mindestens einen Schritt.",
+  "editorErrorLink": "Der Link muss mit https:// beginnen.",
+  "editorPhotoFailed": "Das Bild konnte nicht übernommen werden.",
+  "editorDiscard": "Verwerfen",
+  "editorDiscardTitle": "Änderungen verwerfen?",
+  "editorDiscardMessage": "Was du gerade eingegeben hast, geht verloren.",
+  "editorContinue": "Weiter bearbeiten",
+  "favoritesTitle": "Deine Lieblingsteller",
+  "favoritesEmpty": "Tipp bei einem Rezept auf das Herz, dann steht es hier.",
+  "favoritesEmptyAction": "Rezepte ansehen",
+  "profileChangePhoto": "Profilbild ändern",
+  "profileRemovePhoto": "Profilbild entfernen",
+  "profileChangeName": "Name ändern",
+  "profileFontSize": "Schriftgröße",
+  "profileFontSample": "So groß stehen deine Rezepte da.",
+  "profileAppearance": "Aussehen",
+  "profileLight": "Hell",
+  "profileDark": "Dunkel",
+  "profileSystem": "Wie das Handy",
+  "profileLanguage": "Sprache",
+  "profileLanguageSystem": "Wie das Handy",
+  "profileSignOut": "Abmelden",
+  "profileDeleteAccount": "Account löschen",
+  "profileShareHint": "Noch ein Handy dabei? Melde dich dort mit demselben Konto an, dann habt ihr überall die gleichen Rezepte.",
+  "profileVersion": "Version {version}",
+  "@profileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLicenses": "Lizenzen",
+  "signOutUnsyncedTitle": "Trotzdem abmelden?",
+  "signOutUnsyncedMessage": "Ein paar Änderungen sind noch nicht übertragen. Wenn du dich jetzt abmeldest, gehen sie verloren.",
+  "signOutConfirm": "Trotzdem abmelden",
+  "signOutStay": "Angemeldet bleiben",
+  "deleteAccountTitle": "Account wirklich löschen?",
+  "deleteAccountMessage": "Das gilt für alle, die dieses Konto nutzen, und lässt sich nicht rückgängig machen.",
+  "deleteAccountPassword": "Dein Passwort zur Bestätigung",
+  "portions": "{count, plural, =1{1 Portion} other{{count} Portionen}}",
+  "@portions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingCount": "{count, plural, =1{1 Änderung wartet auf Netz} other{{count} Änderungen warten auf Netz}}",
+  "@pendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorMissing": "{count, plural, =1{Eine Angabe fehlt noch.} other{{count} Angaben fehlen noch.}}",
+  "@editorMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookFor": "{count, plural, =1{Für 1 Portion} other{Für {count} Portionen}}",
+  "@cookFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authVerifyOptionalTitle": "E-Mail bestätigen",
+  "loadFailedTitle": "Das hat nicht geklappt",
+  "hours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{count, plural, =1{1 Sekunde} other{{count} Sekunden}}",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookTimerStartFor": "{duration} starten",
+  "@cookTimerStartFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookTimerRemaining": "Timer, noch {time}",
+  "@cookTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookNoSteps": "Dieses Rezept hat noch keine Schritte.",
+  "recipeLinkFailed": "Die Seite lässt sich nicht öffnen.",
+  "recipePhotosEmpty": "Hier gibt es keine Bilder.",
+  "importFailedTitle": "Das hat nicht geklappt",
+  "importPhotoPreview": "Dein Foto",
+  "photoAccessDenied": "PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.",
+  "editorErrorIngredientName": "Schreib dazu, welche Zutat das ist.",
+  "editorPhotoLabel": "Bild {index}",
+  "@editorPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "languageGerman": "Deutsch",
+  "languageEnglish": "English",
+  "authErrorPassword": "Das Passwort stimmt nicht. Versuch es noch mal."
+}

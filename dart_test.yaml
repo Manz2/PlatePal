@@ -1,0 +1,3 @@
+tags:
+  # Bildvergleiche; laufen in der CI mit derselben Flutter-Version.
+  golden:

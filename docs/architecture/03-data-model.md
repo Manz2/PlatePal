@@ -19,14 +19,14 @@ Jedes Dokument gehört genau einem Konto. Wer gemeinsam kocht, nutzt dasselbe Ko
 | `title` | string, 1 bis 200 Zeichen | ja |
 | `description` | string, höchstens 2.000 Zeichen | ja, darf leer sein |
 | `servings` | int 1 bis 99 oder null | nein |
-| `totalMinutes` | int oder null | nein |
+| `totalMinutes` | int 0 bis 100.000 oder null | nein |
 | `ingredients` | Liste (höchstens 200) aus `{name: string, quantity: number/null, unit: string/null, rawAmount: string}` | ja |
 | `steps` | Liste (höchstens 200) aus string | ja |
 | `diets` | Liste aus `vegan`, `vegetarian`, `glutenFree` | ja |
 | `cover` | `{path, thumbPath}` oder null | nein |
 | `attachments` | Liste (höchstens 8) aus `{path, thumbPath}` | ja |
 | `isFavorite` | bool | ja |
-| `sourceUrl` | string oder null | nein |
+| `sourceUrl` | string (1 bis 2.000 Zeichen) oder null | nein |
 | `createdAt`, `updatedAt` | timestamp | ja |
 | `schemaVersion` | int, derzeit 1 | ja |
 
