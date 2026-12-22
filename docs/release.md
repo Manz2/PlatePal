@@ -14,10 +14,11 @@ Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausd
 | `google-services.json` herunterladen | Firebase-Konsole, Projekteinstellungen |
 | Upload-Schlüssel für den Play Store. War die App schon dort, muss es der bisherige sein | Play Console, App-Signatur |
 
-In Codemagic das Repository verbinden und eintragen:
-- Integration `Codemagic_01` für App Store Connect (gleicher Name wie in Movies)
-- Gruppe `platepal` mit `APP_STORE_APPLE_ID` und dem Inhalt von `google-services.json` als `GOOGLE_SERVICES_JSON`
-- Android-Keystore unter dem Namen `platepal_upload`
+In Codemagic ist das Repository verbunden. Dort noch:
+- Von „Workflow Editor“ auf `codemagic.yaml` umstellen und den automatischen Start des alten „Default Workflow“ ausschalten.
+- Integration `Codemagic_01` für App Store Connect (gleicher Name wie in Movies). Die Nummer der App findet der Workflow über die Bundle-ID selbst.
+- Signatur für `com.platePal.ios`: Distribution-Zertifikat und App-Store-Profil unter „Code signing identities“. Die App-ID braucht im Apple-Developer-Portal vorher die Fähigkeit **App Attest**, sonst schlägt das Signieren fehl.
+- Nur für Android: Gruppe `platepal` mit dem Inhalt von `google-services.json` als `GOOGLE_SERVICES_JSON`, und der Keystore unter dem Namen `platepal_upload`.
 
 Die App-ID aus dem App Store gehört außerdem in `storeUris` (`lib/app/update_required_screen.dart`).
 
