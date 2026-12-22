@@ -47,6 +47,17 @@ class BackendService implements BackendServiceAggregator {
     return HomeServiceReturn(recipes: recipes);
   }
 
+  @override
+  Future<Recipe?> getOneRecipe(String uid, String rid) async {
+    DatabaseReference ref = FirebaseDatabase.instance.ref();
+    final DataSnapshot snapshot =
+        await ref.child("users").child(uid).child('rezepte').child(rid).get();
+    if (snapshot.exists) {
+      return getRecipeFrom(snapshot);
+    }
+    return null;
+  }
+
   Future<List<Recipe>> getGroupRecipes(
       DataSnapshot snapshot, DatabaseReference ref) async {
     List<Recipe> recipes = [];
@@ -280,7 +291,7 @@ class BackendService implements BackendServiceAggregator {
   }
 
   @override
-  Future<void> pushRecipe(Recipe recipe, String uid, bool isEdit) async {
+  Future<String> pushRecipe(Recipe recipe, String uid, bool isEdit) async {
     DatabaseReference ref =
         FirebaseDatabase.instance.ref().child("users/$uid/rezepte/");
     final newPostKey = isEdit
@@ -289,6 +300,7 @@ class BackendService implements BackendServiceAggregator {
     ref.child(newPostKey!).update(recipe.toJson());
     logger.d("created recipe with id:$newPostKey");
     ref.child(newPostKey).update({"id": newPostKey});
+    return newPostKey;
   }
 
   @override
@@ -305,20 +317,43 @@ class BackendService implements BackendServiceAggregator {
 
   @override
   Future<Recipe> recipeFromGPT(String rezept) async {
-    String prompt = "$promptOne\n$rezept\n$promptTwo";
-    logger.d(prompt);
     OpenAI.apiKey = openAiKey;
-    final chatCompletion = await OpenAI.instance.chat.create(
-      presencePenalty: -2.0,
-      model: 'gpt-3.5-turbo',
-      messages: [
-        OpenAIChatCompletionChoiceMessageModel(
-          content: prompt,
-          role: OpenAIChatMessageRole.user,
+    final systemMessage = OpenAIChatCompletionChoiceMessageModel(
+      content: [
+        OpenAIChatCompletionChoiceMessageContentItemModel.text(
+          prompt,
         ),
       ],
+      role: OpenAIChatMessageRole.assistant,
     );
-    String jsonString = chatCompletion.choices.first.message.content;
+
+    final userMessage = OpenAIChatCompletionChoiceMessageModel(
+      content: [
+        OpenAIChatCompletionChoiceMessageContentItemModel.text(rezept),
+      ],
+      role: OpenAIChatMessageRole.user,
+    );
+
+    final requestMessages = [
+      systemMessage,
+      userMessage,
+    ];
+    OpenAIChatCompletionModel chatCompletion =
+        await OpenAI.instance.chat.create(
+      model: "gpt-3.5-turbo-1106",
+      responseFormat: {"type": "json_object"},
+      seed: 6,
+      messages: requestMessages,
+      temperature: 0.2,
+      maxTokens: 500,
+    );
+    String? jsonString =
+        chatCompletion.choices.first.message.content?.first.text;
+
+    if (jsonString == null) {
+      throw Exception("No JSON String returned from GPT");
+    }
+
     logger.d("Rezept von GPT");
     Map<String, dynamic> json = jsonDecode(jsonString);
     logger.d(json);
@@ -365,7 +400,7 @@ class BackendService implements BackendServiceAggregator {
         glutenfrei: recipe.glutenfrei,
         attachments: recipe.attachments ?? [],
         vegan: recipe.vegan,
-        vegetarisch: recipe.vegan,
+        vegetarisch: recipe.vegetarisch,
         nameNotSet: false,
         ingridientNotSet: false,
         stepsNotSet: false,
@@ -399,6 +434,11 @@ class BackendService implements BackendServiceAggregator {
     DatabaseReference ref = FirebaseDatabase.instance.ref();
     if (recipe.image != "") {
       FirebaseStorage.instance.refFromURL(recipe.image).delete();
+    }
+    if (recipe.attachments != null) {
+      for (String attachment in recipe.attachments!) {
+        FirebaseStorage.instance.refFromURL(attachment).delete();
+      }
     }
     ref
         .child("users")

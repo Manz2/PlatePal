@@ -35,6 +35,7 @@
     "create": "Erstellen",
     "update": "Aktualisieren",
     "ammount": "Anzahl",
+    "attachmentMax": "Pro Rezept können maximal 8 Dateien angehängt werden.",
     "ai": {
       "estimate": "Geschätzte Zeit: 30 sec",
       "wait": "Bitte warten",
@@ -48,7 +49,7 @@
   "details": {
     "delete_Title": "Rezept löschen",
     "instructions": "Zubereitung",
-    "ok_detete": "Löschen",
+    "ok_delete": "Löschen",
     "CancelButton": "Abbrechen",
     "delete": "Sind Sie sicher, dass Sie das Rezept löschen möchten?",
     "deleted": "Das Rezept wurde gelöscht.",
@@ -67,7 +68,8 @@
   },
   "home": {
     "search": "Suche",
-    "none": "Keine Rezepte vorhanden"
+    "none": "Keine Rezepte vorhanden",
+    "found": "Rezepte gefunden"
   },
   "login": {
     "firstlogin": "Herzlich willkommen! Dies ist Ihr erster Login. Bitte wählen Sie einen Benutzernamen aus.",
