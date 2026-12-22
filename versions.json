@@ -94,5 +94,29 @@
                 "description" : "Change Navigate to details #28"
             }
         }
+    },
+    "2.4.0" : {
+        "changes":{
+            "1" : {
+                "author" : "Manz2",
+                "description" : "OpenAi API update #23"
+            },
+            "2" : {
+                "author" : "Manz2",
+                "description" : "Number of recipes #31"
+            },
+            "3" : {
+                "author" : "Manz2",
+                "description" : "Dark theme as standard #35"
+            },
+            "4" : {
+                "author" : "Manz2",
+                "description" : "Login loading animation #32"
+            },
+            "5" : {
+                "author" : "Manz2",
+                "description" : "Web/ iPad version #24"
+            }
+        }
     }
 }

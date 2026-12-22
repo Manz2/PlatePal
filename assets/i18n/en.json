@@ -35,6 +35,7 @@
     "create": "Create",
     "update": "Update",
     "ammount": "Quantity",
+    "attachmentMax": "A maximum of 8 files can be attached per recipe.",
     "ai": {
       "estimate": "Estimated Time: 30 sec",
       "wait": "Please wait",
@@ -48,7 +49,7 @@
   "details": {
     "delete_Title": "Delete Recipe",
     "instructions": "Instructions",
-    "ok_detete": "Delete",
+    "ok_delete": "Delete",
     "CancelButton": "Cancel",
     "delete": "Are you sure you want to delete the recipe?",
     "deleted": "The recipe was deleted.",
@@ -67,7 +68,8 @@
   },
   "home": {
     "search": "Search",
-    "none": "No Recipes available"
+    "none": "No Recipes available",
+    "found": "Recipes found"
   },
   "login": {
     "firstlogin": "Welcome! This is your first login. Please choose a username.",
