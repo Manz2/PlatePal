@@ -414,5 +414,17 @@
   },
   "cookNoSteps": "Dieses Rezept hat noch keine Schritte.",
   "recipeLinkFailed": "Die Seite lässt sich nicht öffnen.",
-  "recipePhotosEmpty": "Hier gibt es keine Bilder."
+  "recipePhotosEmpty": "Hier gibt es keine Bilder.",
+  "importFailedTitle": "Das hat nicht geklappt",
+  "importPhotoPreview": "Dein Foto",
+  "photoAccessDenied": "PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.",
+  "editorErrorIngredientName": "Schreib dazu, welche Zutat das ist.",
+  "editorPhotoLabel": "Bild {index}",
+  "@editorPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  }
 }
