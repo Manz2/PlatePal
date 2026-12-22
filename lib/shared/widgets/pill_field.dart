@@ -21,6 +21,7 @@ class PillField extends StatelessWidget {
     this.enabled = true,
     this.onColor = false,
     this.maxLength,
+    this.inputFormatters = const [],
     this.minLines = 1,
     this.maxLines = 1,
     this.suffix,
@@ -48,6 +49,7 @@ class PillField extends StatelessWidget {
   /// Weißes Feld für farbige Seiten statt des grauen für neutrale.
   final bool onColor;
   final int? maxLength;
+  final List<TextInputFormatter> inputFormatters;
   final int minLines;
   final int maxLines;
   final Widget? suffix;
@@ -102,6 +104,7 @@ class PillField extends StatelessWidget {
             minLines: minLines,
             maxLines: maxLines,
             inputFormatters: [
+              ...inputFormatters,
               if (maxLength case final max?)
                 LengthLimitingTextInputFormatter(max),
             ],

@@ -1534,6 +1534,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat nicht geklappt'**
+  String get importFailedTitle;
+
+  /// No description provided for @importPhotoPreview.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Foto'**
+  String get importPhotoPreview;
+
+  /// No description provided for @photoAccessDenied.
+  ///
+  /// In de, this message translates to:
+  /// **'PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.'**
+  String get photoAccessDenied;
+
+  /// No description provided for @editorErrorIngredientName.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib dazu, welche Zutat das ist.'**
+  String get editorErrorIngredientName;
+
+  /// No description provided for @editorPhotoLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild {index}'**
+  String editorPhotoLabel(int index);
 }
 
 class _AppLocalizationsDelegate

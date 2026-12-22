@@ -1,4 +1,5 @@
 import 'package:platepal/core/images/stored_image.dart';
+import 'package:platepal/features/recipe_import/domain/imported_recipe.dart';
 import 'package:platepal/features/recipes/domain/recipe.dart';
 
 /// Bild aus `test/fixtures/images/`; siehe `FakeImageStore`.
@@ -113,4 +114,43 @@ Recipe _simple(
   isFavorite: isFavorite,
   createdAt: DateTime(2026, 1, day),
   updatedAt: DateTime(2026, 1, day),
+);
+
+/// Ergebnis eines Imports mit zwei unsicheren Stellen.
+const importedSpaetzle = ImportedRecipe(
+  title: 'Käsespätzle',
+  description: 'Von Oma, für kalte Tage',
+  servings: 4,
+  totalMinutes: 45,
+  ingredients: [
+    ImportedIngredient(
+      ingredient: Ingredient(
+        name: 'Mehl',
+        rawAmount: '400 g',
+        quantity: 400,
+        unit: 'g',
+      ),
+    ),
+    ImportedIngredient(
+      ingredient: Ingredient(name: 'Eier', rawAmount: '5', quantity: 5),
+      uncertain: true,
+    ),
+    ImportedIngredient(
+      ingredient: Ingredient(
+        name: 'Bergkäse',
+        rawAmount: '250 g',
+        quantity: 250,
+        unit: 'g',
+      ),
+    ),
+  ],
+  steps: [
+    ImportedStep(text: 'Mehl, Eier und Wasser zu einem zähen Teig schlagen.'),
+    ImportedStep(
+      text: 'Durch die Presse in kochendes Wasser drücken.',
+      uncertain: true,
+    ),
+    ImportedStep(text: 'Mit dem Käse schichten und kurz überbacken.'),
+  ],
+  diets: {Diet.vegetarian},
 );

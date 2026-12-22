@@ -239,5 +239,17 @@
   "editorMissing": "{count, plural, =1{One detail is missing.} other{{count} details are missing.}}",
   "cookFor": "{count, plural, =1{For 1 serving} other{For {count} servings}}",
   "cookTimerMinutes": "{count, plural, =1{Start 1 minute} other{Start {count} minutes}}",
-  "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}"
+  "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "importFailedTitle": "That didn’t work",
+  "importPhotoPreview": "Your photo",
+  "photoAccessDenied": "PlatePal can’t use the camera or your photos. Allow it in your phone’s settings.",
+  "editorErrorIngredientName": "Add which ingredient this is.",
+  "editorPhotoLabel": "Picture {index}",
+  "@editorPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  }
 }

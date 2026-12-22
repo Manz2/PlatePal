@@ -834,4 +834,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get importFailedTitle => 'That didn’t work';
+
+  @override
+  String get importPhotoPreview => 'Your photo';
+
+  @override
+  String get photoAccessDenied =>
+      'PlatePal can’t use the camera or your photos. Allow it in your phone’s settings.';
+
+  @override
+  String get editorErrorIngredientName => 'Add which ingredient this is.';
+
+  @override
+  String editorPhotoLabel(int index) {
+    return 'Picture $index';
+  }
 }
