@@ -1,72 +1,40 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
+# Betriebssystem, IDE
 .DS_Store
-.atom/
-.buildlog/
-.history
-.svn/
-
-**/not_published/
-
-#other
-/build.*
-/PlatePal/build/
-d2250437cd2797886fcf0d3395b1b8f5.cache.dill.track.dill
-
-
-# IntelliJ related
+*.log
+*.swp
 *.iml
-*.ipr
-*.iws
 .idea/
+.vscode/
 
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# Flutter, Dart
 .dart_tool/
-.flutter-plugins
 .flutter-plugins-dependencies
-.packages
-.pub-cache/
 .pub/
-.firebase/
+.pub-cache/
 /build/
-/public/
-/windows/flutter
-/linux/flutter
-/macos/flutter
-PlatePal/windows/flutter
-
-# Web related
-
-# Symbolication related
+/coverage/
+**/ios/Flutter/.last_build_id
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
-
-# Android Studio will place build artifacts here
 /android/app/debug
 /android/app/profile
 /android/app/release
-/lib/secrets.dart
+/android/app/.cxx
+test/**/failures/
 
-
-.firebaserc
-database.rules.json
-firebase.json
-storage.rules
-lib/firebase_options.dart
-pubspec.lock
-firebase.json
+# Schlüssel und Konfiguration (Vorlage: env/example.json)
+env/*.json
+!env/example.json
 android/app/google-services.json
-/macos
+functions/.env
+functions/.env.*
+.firebaserc
+*service-account*.json
+/local-backups/
+
+# Functions, Firebase-Emulator
+functions/node_modules/
+functions/lib/
+functions/coverage/
+.firebase/
+*-debug.log

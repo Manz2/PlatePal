@@ -1,11 +1,27 @@
-![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)
-![ChatGPT](https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=for-the-badge&logo=Firebase&logoColor=white)
-<br>
-# PlatePal - Kochbuch
-[![Codemagic build status](https://api.codemagic.io/apps/64a455e28ec6af9e99a705ff/64a455e28ec6af9e99a705fe/status_badge.svg)](https://codemagic.io/apps/64a455e28ec6af9e99a705ff/64a455e28ec6af9e99a705fe/latest_build)  [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/) [![Flutter](https://img.shields.io/badge/Flutter-3.19.5-blue?style=flat&link=https://docs.flutter.dev/release/archive?tab=windows)](https://docs.flutter.dev/release/archive?tab=windows)
-<br>
-<br>
-PlatePal recipe app for ios and android
+# PlatePal
 
+[![CI](https://github.com/Manz2/PlatePal/actions/workflows/ci.yml/badge.svg)](https://github.com/Manz2/PlatePal/actions/workflows/ci.yml)
 
+Eigene Rezepte sammeln und kochen, für iOS und Android. Neue Rezepte liest die KI aus einem Foto oder einem Link.
+
+| Thema | Dokument |
+|---|---|
+| Umbau zu 3.0.0 und Stand | [docs/refactoring-plan.md](docs/refactoring-plan.md) |
+| Architektur | [docs/architecture](docs/architecture/README.md) |
+| Entscheidungen | [docs/adr](docs/adr/README.md) |
+| Design | [docs/mockups](docs/mockups/) |
+
+## Entwickeln
+
+Voraussetzung ist Flutter 3.50.4.
+
+```bash
+flutter pub get
+dart run build_runner build   # nach Änderungen an freezed- und Riverpod-Klassen
+flutter analyze
+flutter test                  # einschließlich Bildvergleiche
+flutter test --update-goldens # Bilder neu aufnehmen
+flutter run --dart-define-from-file=env/app.json   # Vorlage: env/example.json
+```
+
+Für Android wird zusätzlich `android/app/google-services.json` aus der Firebase-Konsole gebraucht. Die Datei liegt nicht im Repository.

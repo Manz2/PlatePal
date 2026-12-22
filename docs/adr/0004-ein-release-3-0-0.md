@@ -7,7 +7,7 @@
 Neuer Kern, neue Oberfläche, KI-Import und Datenumzug hängen zusammen.
 
 ## Entscheidung
-Es gibt kein Zwischenrelease. `v2.4.0` wird nach `main` gemergt und als `legacy-2.4.0` markiert, danach ersetzt die neue App die alte sofort. Bis 3.0.0 ist `main` nicht releasefähig.
+Es gibt kein Zwischenrelease. `v2.4.0` wird nach `main` gemergt und bleibt als Commit `b2bcddf` erhalten, danach ersetzt die neue App die alte sofort. Bis 3.0.0 ist `main` nicht releasefähig.
 
 ## Betrachtete Alternativen
 - **Brücken-Version 2.5** – verworfen, die App darf zwischendurch kaputt sein.
