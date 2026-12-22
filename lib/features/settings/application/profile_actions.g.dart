@@ -47,7 +47,7 @@ final class ProfileActionsProvider
   }
 }
 
-String _$profileActionsHash() => r'a9ba3c27e9c89288769d78d4841bd1b0c15ab9e3';
+String _$profileActionsHash() => r'59c09a1b7db5035d2f2354055323c991d393f0d6';
 
 /// Name und Bild ändern. Wie bei den Rezepten wartet die UI nicht auf den
 /// Server; lehnt er später ab, trägt der Zustand den Fehler.

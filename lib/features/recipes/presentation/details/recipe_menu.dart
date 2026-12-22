@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/app_palette.dart';
-import '../../../../shared/app_text.dart';
 import '../../../../shared/widgets/app_icon.dart';
 import '../../../../shared/widgets/app_sheet.dart';
 import '../../../../shared/widgets/buttons.dart';
@@ -41,27 +40,4 @@ Future<RecipeMenuAction?> showRecipeMenu(BuildContext context, String title) {
       ),
     ],
   );
-}
-
-/// Fragt nach; `true` nur, wenn das Löschen bestätigt wurde.
-Future<bool> confirmRecipeDelete(BuildContext context, String title) async {
-  final l10n = AppLocalizations.of(context);
-  final confirmed = await showAppSheet<bool>(
-    context,
-    title: l10n.recipeDeleteTitle(title),
-    builder: (context) => [
-      Text(l10n.recipeDeleteMessage, style: AppText.body),
-      PillButton(
-        label: l10n.recipeDeleteConfirm,
-        style: PillStyle.danger,
-        onPressed: () => Navigator.pop(context, true),
-      ),
-      PillButton(
-        label: l10n.recipeKeep,
-        style: PillStyle.outline,
-        onPressed: () => Navigator.pop(context),
-      ),
-    ],
-  );
-  return confirmed ?? false;
 }

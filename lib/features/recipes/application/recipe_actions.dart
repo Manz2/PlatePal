@@ -49,7 +49,7 @@ class RecipeActions extends _$RecipeActions {
 
   void delete(Recipe recipe) {
     state = state.copyWith(deleted: recipe);
-    _write((it) => it.delete(recipe.id));
+    _write((it) => it.delete(recipe.id), deletedId: recipe.id);
   }
 
   void undoDelete() {
@@ -64,20 +64,29 @@ class RecipeActions extends _$RecipeActions {
 
   void clearFailure() => state = state.copyWith(failure: null);
 
-  void _write(Future<void> Function(RecipesRepository repository) write) {
+  void _write(
+    Future<void> Function(RecipesRepository repository) write, {
+    String? deletedId,
+  }) {
     final repository = ref.read(recipesRepositoryProvider);
     if (repository == null) return;
     state = state.copyWith(failure: null);
-    unawaited(_track(write(repository)));
+    unawaited(_track(write(repository), deletedId: deletedId));
   }
 
-  Future<void> _track(Future<void> confirmed) async {
+  Future<void> _track(Future<void> confirmed, {String? deletedId}) async {
     final logger = ref.read(appLoggerProvider);
     try {
       await confirmed;
     } on Failure catch (failure, stackTrace) {
       logger.error('Rezept nicht gespeichert', failure, stackTrace);
-      if (ref.mounted) state = state.copyWith(failure: failure);
+      if (!ref.mounted) return;
+      // Nach abgelehntem Löschen ist das Rezept wieder da.
+      final restored = deletedId != null && state.deleted?.id == deletedId;
+      state = state.copyWith(
+        failure: failure,
+        deleted: restored ? null : state.deleted,
+      );
     }
   }
 }

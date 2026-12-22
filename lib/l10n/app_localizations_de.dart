@@ -821,17 +821,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String cookTimerMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Minuten starten',
-      one: '1 Minute starten',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String minutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -840,6 +829,71 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Minute',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get authVerifyOptionalTitle => 'E-Mail bestätigen';
+
+  @override
+  String get loadFailedTitle => 'Das hat nicht geklappt';
+
+  @override
+  String hours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '1 Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sekunden',
+      one: '1 Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookTimerStartFor(String duration) {
+    return '$duration starten';
+  }
+
+  @override
+  String cookTimerRemaining(String time) {
+    return 'Timer, noch $time';
+  }
+
+  @override
+  String get cookNoSteps => 'Dieses Rezept hat noch keine Schritte.';
+
+  @override
+  String get recipeLinkFailed => 'Die Seite lässt sich nicht öffnen.';
+
+  @override
+  String get recipePhotosEmpty => 'Hier gibt es keine Bilder.';
+
+  @override
+  String get importFailedTitle => 'Das hat nicht geklappt';
+
+  @override
+  String get importPhotoPreview => 'Dein Foto';
+
+  @override
+  String get photoAccessDenied =>
+      'PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.';
+
+  @override
+  String get editorErrorIngredientName => 'Schreib dazu, welche Zutat das ist.';
+
+  @override
+  String editorPhotoLabel(int index) {
+    return 'Bild $index';
   }
 
   @override

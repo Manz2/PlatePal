@@ -44,7 +44,7 @@ class ProfileActions extends _$ProfileActions {
     try {
       final path = switch (source) {
         PhotoSource.camera => await picking.takePhoto(),
-        PhotoSource.gallery => (await picking.pickFromGallery()).firstOrNull,
+        PhotoSource.gallery => await picking.pickImage(),
       };
       if (path != null && _isStill(uid)) {
         final image = await images.add(localPath: path, folder: 'profile');

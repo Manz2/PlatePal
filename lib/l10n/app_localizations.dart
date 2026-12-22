@@ -1523,17 +1523,95 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Für 1 Portion} other{Für {count} Portionen}}'**
   String cookFor(int count);
 
-  /// No description provided for @cookTimerMinutes.
-  ///
-  /// In de, this message translates to:
-  /// **'{count, plural, =1{1 Minute starten} other{{count} Minuten starten}}'**
-  String cookTimerMinutes(int count);
-
   /// No description provided for @minutes.
   ///
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Minute} other{{count} Minuten}}'**
   String minutes(int count);
+
+  /// No description provided for @authVerifyOptionalTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail bestätigen'**
+  String get authVerifyOptionalTitle;
+
+  /// No description provided for @loadFailedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat nicht geklappt'**
+  String get loadFailedTitle;
+
+  /// No description provided for @hours.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Stunde} other{{count} Stunden}}'**
+  String hours(int count);
+
+  /// No description provided for @seconds.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Sekunde} other{{count} Sekunden}}'**
+  String seconds(int count);
+
+  /// No description provided for @cookTimerStartFor.
+  ///
+  /// In de, this message translates to:
+  /// **'{duration} starten'**
+  String cookTimerStartFor(String duration);
+
+  /// No description provided for @cookTimerRemaining.
+  ///
+  /// In de, this message translates to:
+  /// **'Timer, noch {time}'**
+  String cookTimerRemaining(String time);
+
+  /// No description provided for @cookNoSteps.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Rezept hat noch keine Schritte.'**
+  String get cookNoSteps;
+
+  /// No description provided for @recipeLinkFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Seite lässt sich nicht öffnen.'**
+  String get recipeLinkFailed;
+
+  /// No description provided for @recipePhotosEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier gibt es keine Bilder.'**
+  String get recipePhotosEmpty;
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat nicht geklappt'**
+  String get importFailedTitle;
+
+  /// No description provided for @importPhotoPreview.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Foto'**
+  String get importPhotoPreview;
+
+  /// No description provided for @photoAccessDenied.
+  ///
+  /// In de, this message translates to:
+  /// **'PlatePal darf nicht auf Kamera oder Fotos zugreifen. Erlaube es in den Einstellungen deines Handys.'**
+  String get photoAccessDenied;
+
+  /// No description provided for @editorErrorIngredientName.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreib dazu, welche Zutat das ist.'**
+  String get editorErrorIngredientName;
+
+  /// No description provided for @editorPhotoLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild {index}'**
+  String editorPhotoLabel(int index);
 
   /// No description provided for @languageGerman.
   ///

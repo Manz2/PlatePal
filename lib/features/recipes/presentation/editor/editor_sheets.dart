@@ -30,33 +30,6 @@ Future<bool> showDiscardSheet(BuildContext context) async {
   return discard ?? false;
 }
 
-/// Fragt vor dem Löschen des Rezepts [title].
-Future<bool> showDeleteRecipeSheet(
-  BuildContext context, {
-  required String title,
-}) async {
-  final l10n = AppLocalizations.of(context);
-  final delete = await showAppSheet<bool>(
-    context,
-    title: l10n.recipeDeleteTitle(title),
-    builder: (context) => [
-      Text(l10n.recipeDeleteMessage, style: AppText.body),
-      const SizedBox(height: 0),
-      PillButton(
-        label: l10n.recipeDeleteConfirm,
-        style: PillStyle.danger,
-        onPressed: () => Navigator.pop(context, true),
-      ),
-      PillButton(
-        label: l10n.recipeKeep,
-        style: PillStyle.outline,
-        onPressed: () => Navigator.pop(context, false),
-      ),
-    ],
-  );
-  return delete ?? false;
-}
-
 enum PhotoChoice { camera, gallery, remove }
 
 /// Woher ein Bild kommt. [canRemove] bietet zusätzlich „Foto entfernen“ an.

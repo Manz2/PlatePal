@@ -4,15 +4,20 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteUserData, onUserDeleted } from "../../src/users/onUserDeleted";
 
 const options: { databaseURL?: string } = {};
-const { recursiveDelete, deleteFiles, remove } = vi.hoisted(() => ({
+const { recursiveDelete, deleteFiles, remove, findMarkers } = vi.hoisted(() => ({
   recursiveDelete: vi.fn<(path: string) => Promise<void>>(),
   deleteFiles: vi.fn<(query: { prefix: string; force: boolean }) => Promise<void>>(),
   remove: vi.fn<(path: string) => Promise<void>>(),
+  findMarkers: vi.fn<(query: string) => Promise<{ docs: [] }>>(),
 }));
 vi.mock("firebase-admin/app", () => ({ getApp: () => ({ options }) }));
 vi.mock("firebase-admin/firestore", () => ({
   getFirestore: () => ({
-    collection: (collection: string) => ({ doc: (uid: string) => `${collection}/${uid}` }),
+    collection: (collection: string) => ({
+      doc: (uid: string) => `${collection}/${uid}`,
+      where: (...query: string[]) => ({ get: () => findMarkers([collection, ...query].join(" ")) }),
+    }),
+    bulkWriter: () => ({ delete: vi.fn(), close: () => Promise.resolve() }),
     recursiveDelete,
   }),
 }));
@@ -30,6 +35,7 @@ describe("onUserDeleted", () => {
   beforeEach(() => {
     options.databaseURL = "https://demo.example";
     for (const operation of [recursiveDelete, deleteFiles, remove]) operation.mockResolvedValue(undefined);
+    findMarkers.mockResolvedValue({ docs: [] });
   });
 
   it("läuft in europe-west3 und löscht nur den Zweig dieses Kontos in allen Speichern", async () => {
@@ -38,6 +44,7 @@ describe("onUserDeleted", () => {
     expect(recursiveDelete).toHaveBeenCalledExactlyOnceWith("users/deleted-user");
     expect(deleteFiles).toHaveBeenCalledExactlyOnceWith({ prefix: "users/deleted-user/", force: true });
     expect(remove).toHaveBeenCalledExactlyOnceWith("users/deleted-user");
+    expect(findMarkers).toHaveBeenCalledExactlyOnceWith("_rtdbMigration uid == deleted-user");
   });
 
   it("lässt die Realtime Database weg, wenn es keine gibt", async () => {

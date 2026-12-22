@@ -12,6 +12,7 @@ import '../../../../shared/widgets/plate.dart';
 import '../../../../shared/widgets/recipe_text_scale.dart';
 import '../../../cooking/application/checked_ingredients.dart';
 import '../../domain/recipe.dart';
+import '../../domain/recipe_link.dart';
 import '../../domain/servings_scaling.dart';
 import 'recipe_images.dart';
 import 'source_link.dart';
@@ -43,7 +44,8 @@ class RecipeContent extends StatelessWidget {
           onServingsChanged: onServingsChanged,
         ),
       if (recipe.steps.isNotEmpty) _Steps(steps: recipe.steps),
-      if (webLink(recipe.sourceUrl) case final uri?) SourceLink(uri: uri),
+      if (parseWebLink(recipe.sourceUrl ?? '') case final uri?)
+        SourceLink(uri: uri),
       if (recipe.attachments.isNotEmpty) _Attachments(recipe: recipe),
     ],
   );

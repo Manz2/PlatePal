@@ -47,4 +47,11 @@ void main() {
     actions().setFavorite('pizza', isFavorite: false);
     expect(container.read(recipeActionsProvider).failure, isNull);
   });
+
+  test('nach abgelehntem Löschen gibt es kein Rückgängig mehr', () async {
+    repository.writeError = const Failure.permission();
+    actions().delete(samplePizza);
+    await pumpEventQueue();
+    expect(container.read(recipeActionsProvider).deleted, isNull);
+  });
 }

@@ -9,8 +9,8 @@ import 'package:platepal/features/settings/application/profile_actions.dart';
 import 'package:platepal/features/settings/application/user_profile_providers.dart';
 import 'package:platepal/features/settings/domain/user_profile.dart';
 
+import '../../../helpers/fake_image_picking.dart';
 import '../../../helpers/fakes.dart';
-import '../fakes.dart';
 
 class _RejectingProfile extends FakeUserProfileRepository {
   @override
@@ -43,7 +43,9 @@ void main() {
   setUp(() {
     profile = FakeUserProfileRepository(const UserProfile(displayName: 'Erik'));
     images = FakeImageStore();
-    picking = FakeImagePicking();
+    picking = FakeImagePicking()
+      ..photo = 'bowl.jpg'
+      ..galleryImage = 'bowl.jpg';
   });
 
   ProfileActions actions(ProviderContainer container) =>
@@ -62,7 +64,7 @@ void main() {
 
     await actions(container).changePhoto(PhotoSource.camera);
 
-    expect(picking.calls, ['camera']);
+    expect(picking.calls, ['takePhoto']);
     expect(images.added, ['bowl.jpg']);
     expect(profile.profile.value?.photoPath, 'bowl.jpg');
     expect(container.read(profileActionsProvider).addingPhoto, isFalse);
@@ -70,7 +72,7 @@ void main() {
 
   test('cancelling the picker changes nothing', () async {
     final container = await start();
-    picking.path = null;
+    picking.galleryImage = null;
 
     await actions(container).changePhoto(PhotoSource.gallery);
 

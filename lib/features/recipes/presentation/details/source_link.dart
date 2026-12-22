@@ -6,13 +6,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/notice.dart';
 
-/// [url] als Webadresse; `null` bei allem außer http und https.
-Uri? webLink(String? url) {
-  final uri = url == null ? null : Uri.tryParse(url.trim());
-  if (uri == null || uri.host.isEmpty) return null;
-  return uri.isScheme('https') || uri.isScheme('http') ? uri : null;
-}
-
 /// „Zur Webseite“ mit Hinweis, falls sich kein Browser öffnet.
 class SourceLink extends ConsumerStatefulWidget {
   const SourceLink({required this.uri, super.key});

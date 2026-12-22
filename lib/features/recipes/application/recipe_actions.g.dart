@@ -56,7 +56,7 @@ final class RecipeActionsProvider
   }
 }
 
-String _$recipeActionsHash() => r'6dc59f3f1667917d7e62390d6c74fc24c18b16ca';
+String _$recipeActionsHash() => r'86dc69c15d3230d8de11928feef4df22f7d28092';
 
 /// Alle schreibenden Aktionen an Rezepten.
 ///

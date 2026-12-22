@@ -160,7 +160,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   String _failureText(AppLocalizations l10n, Object? failure) =>
-      authErrorMessage(l10n, failure);
+      failure == null ? l10n.errorUnexpected : authErrorMessage(l10n, failure);
 
   Future<void> _changePhoto() async {
     final choice = await showPhotoSheet(

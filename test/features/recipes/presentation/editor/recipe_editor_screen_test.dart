@@ -6,7 +6,6 @@ import 'package:platepal/core/error/failure.dart';
 import 'package:platepal/core/images/image_picking.dart';
 import 'package:platepal/features/recipe_import/application/recipe_import_providers.dart';
 import 'package:platepal/features/recipe_import/domain/imported_recipe.dart';
-import 'package:platepal/features/recipes/application/recipe_actions.dart';
 import 'package:platepal/features/recipes/application/recipe_providers.dart';
 import 'package:platepal/features/recipes/domain/recipe.dart';
 
@@ -208,10 +207,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Pizza mit Spinat und Ricotta löschen?'), findsOneWidget);
     await tester.tap(find.text('Rezept löschen').last);
-    await tester.pumpAndSettle();
+    // Kein pumpAndSettle: Es liefe, bis die Frist für „Rückgängig“ um ist.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(app.location, Routes.recipes);
     expect(app.recipes.recipes.value, isNot(contains(samplePizza)));
-    expect(container(tester).read(recipeActionsProvider).deleted, samplePizza);
+
+    await tester.tap(find.text('Rückgängig'));
+    await tester.pumpAndSettle();
+    expect(app.recipes.recipes.value, contains(samplePizza));
   });
 
   testWidgets('nach dem Import sind unsichere Stellen markiert', (

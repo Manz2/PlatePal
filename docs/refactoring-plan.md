@@ -156,7 +156,7 @@ Der Stack ist derselbe wie in Movies. Die Versionen sind die am 22. Dezember 202
 | KI | OpenAI aus der App, OCR auf dem Gerät | Gemini über Vertex AI, hinter einer Function | Die Anbindung läuft in Movies schon, ohne API-Schlüssel. Ein Bildmodell liest auch Handschrift (Issue #43). |
 | Modelle | Freezed 2 | Freezed 4 | Bleibt, aber mit echten Typen statt `dynamic`. |
 | Übersetzung | flutter\_i18n mit Text-Schlüsseln | `gen_l10n` von Flutter | Fehlende Texte fallen beim Bauen auf, nicht beim Nutzer. |
-| Absicherung | keine | App Check, Crashlytics | Fremde Zugriffe und Abstürze werden sichtbar. App Check beobachtet wie in Movies nur und sperrt nicht. |
+| Absicherung | keine | App Check, Crashlytics | Fremde Zugriffe und Abstürze werden sichtbar. App Check sperrt den KI-Import für fremde Clients, bei Firestore und Storage beobachtet er zunächst nur. |
 | Prüfungen | keine im Repository | GitHub Actions, Codemagic für Releases | Aufteilung wie in Movies. |
 
 ### Bewusst verworfen

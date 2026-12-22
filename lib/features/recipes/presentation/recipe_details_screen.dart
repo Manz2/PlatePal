@@ -15,6 +15,7 @@ import '../../../shared/widgets/color_page.dart';
 import '../application/recipe_actions.dart';
 import '../application/recipe_providers.dart';
 import '../domain/recipe.dart';
+import 'delete_recipe_sheet.dart';
 import 'details/recipe_content.dart';
 import 'details/recipe_header.dart';
 import 'details/recipe_menu.dart';
@@ -43,7 +44,10 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
       case RecipeMenuAction.edit:
         unawaited(context.push(Routes.editRecipe(recipe.id)));
       case RecipeMenuAction.delete:
-        final confirmed = await confirmRecipeDelete(context, recipe.title);
+        final confirmed = await showDeleteRecipeSheet(
+          context,
+          title: recipe.title,
+        );
         if (confirmed && mounted) _delete(recipe);
       case null:
     }

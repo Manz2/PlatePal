@@ -11,6 +11,7 @@ export async function deleteUserData(uid: string): Promise<void> {
   const firestore = getFirestore();
   const deletions: Promise<unknown>[] = [
     firestore.recursiveDelete(firestore.collection("users").doc(uid)),
+    deleteMigrationLog(uid),
     getStorage().bucket().deleteFiles({ prefix: `users/${uid}/`, force: true }),
   ];
   // Übergangszeit: Rezepte der alten App. Ohne databaseURL gibt es keine Realtime Database mehr.
@@ -27,6 +28,16 @@ export async function deleteUserData(uid: string): Promise<void> {
       "User data deletion failed",
     );
   }
+}
+
+/** Das Umzugsprotokoll nennt Konto und Rezepte, gehört also zu den Nutzerdaten. */
+async function deleteMigrationLog(uid: string): Promise<void> {
+  const firestore = getFirestore();
+  const entries = await firestore.collection("_rtdbMigration").where("uid", "==", uid).get();
+  const writer = firestore.bulkWriter();
+  const deletions = entries.docs.map((entry) => writer.delete(entry.ref));
+  await writer.close();
+  await Promise.all(deletions);
 }
 
 // Auth-Ereignisse gibt es nur in der 1. Generation. failurePolicy wiederholt bei Fehlern.

@@ -19,6 +19,7 @@ import 'package:platepal/features/settings/application/user_profile_providers.da
 import 'package:platepal/features/settings/domain/user_profile.dart';
 
 import '../../../helpers/app_harness.dart';
+import '../../../helpers/fake_image_picking.dart';
 import '../../../helpers/fake_prefs.dart';
 import '../../../helpers/fakes.dart';
 import '../fakes.dart';
@@ -29,7 +30,9 @@ void main() {
 
   setUp(() {
     session = FakeFirestoreSession();
-    picking = FakeImagePicking();
+    picking = FakeImagePicking()
+      ..photo = 'bowl.jpg'
+      ..galleryImage = 'bowl.jpg';
   });
 
   Future<AppHarness> pump(
@@ -116,7 +119,7 @@ void main() {
     await tap(tester, find.bySemanticsLabel('Profilbild ändern'));
     expect(find.text('Profilbild entfernen'), findsNothing);
     await tap(tester, find.text('Aus der Galerie'));
-    expect(picking.calls, ['gallery']);
+    expect(picking.calls, ['pickImage']);
     expect(app.profile.profile.value?.photoPath, 'bowl.jpg');
     expect(find.text('E'), findsNothing);
 
@@ -127,7 +130,7 @@ void main() {
 
   testWidgets('ein Fehler beim Foto steht beim Bild', (tester) async {
     await pump(tester);
-    picking.error = StateError('keine Kamera');
+    picking.failure = const Failure.permission();
 
     await tap(tester, find.bySemanticsLabel('Profilbild ändern'));
     await tap(tester, find.text('Foto machen'));
