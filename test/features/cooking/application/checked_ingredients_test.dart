@@ -26,6 +26,7 @@ void main() {
 
     final pizza = checkedIngredientsProvider('pizza');
     container.listen(pizza, (_, _) {});
+    container.listen(recipesProvider, (_, _) {});
     await container.read(recipesProvider.future);
     await settle();
 

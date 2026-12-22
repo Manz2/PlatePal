@@ -70,6 +70,8 @@ class ProfileActions extends _$ProfileActions {
   }
 
   Future<void> _track(Future<void> confirmed) async {
+    // Nach einem Kontowechsel gilt `mounted` nur für diese `ref` nicht mehr.
+    final ref = this.ref;
     final logger = ref.read(appLoggerProvider);
     try {
       await confirmed;

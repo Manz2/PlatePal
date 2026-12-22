@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../auth/application/auth_providers.dart';
@@ -7,28 +8,51 @@ import '../../recipes/domain/recipe.dart';
 
 part 'checked_ingredients.g.dart';
 
-/// Stellen der abgehakten Zutaten eines Rezepts, für diese Sitzung und
-/// gemeinsam für Detailseite und Kochmodus.
+/// Haken je Rezept mit den Zutaten, zu denen sie gehören.
+typedef _Checks = ({List<Ingredient> ingredients, Set<int> checked});
+
+/// Alle Haken dieser Sitzung. Hört nicht auf die Rezepte, sonst hielte es deren
+/// Stream über einen Kontowechsel hinweg fest.
 @Riverpod(keepAlive: true)
-class CheckedIngredients extends _$CheckedIngredients {
+class _SessionChecks extends _$SessionChecks {
   @override
-  Set<int> build(String recipeId) {
+  Map<String, _Checks> build() {
     ref.watch(currentUidProvider);
-    List<Ingredient>? known;
-    ref.listen(recipesProvider, (_, next) {
-      final current = next.value
-          ?.where((recipe) => recipe.id == recipeId)
-          .firstOrNull
-          ?.ingredients;
-      if (current == null) return;
-      // Nach dem Bearbeiten stehen die Haken sonst an der falschen Zutat.
-      if (known != null && !listEquals(known, current)) state = const {};
-      known = current;
-    }, fireImmediately: true);
     return const {};
   }
 
-  void toggle(int index) => state = state.contains(index)
-      ? state.difference({index})
-      : {...state, index};
+  void put(String recipeId, _Checks checks) =>
+      state = {...state, recipeId: checks};
+}
+
+/// Stellen der abgehakten Zutaten eines Rezepts, für diese Sitzung und
+/// gemeinsam für Detailseite und Kochmodus.
+@riverpod
+class CheckedIngredients extends _$CheckedIngredients {
+  @override
+  Set<int> build(String recipeId) {
+    final checks = ref.watch(
+      _sessionChecksProvider.select((all) => all[recipeId]),
+    );
+    if (checks == null) return const {};
+    // Nach dem Bearbeiten stehen die Haken sonst an der falschen Zutat.
+    final isSame = ref.watch(
+      recipeProvider(recipeId).select((recipe) {
+        final current = recipe.value?.ingredients;
+        return current == null || listEquals(current, checks.ingredients);
+      }),
+    );
+    return isSame ? checks.checked : const {};
+  }
+
+  void toggle(int index) {
+    final recipe = ref.read(recipeProvider(recipeId)).value;
+    if (recipe == null) return;
+    ref.read(_sessionChecksProvider.notifier).put(recipeId, (
+      ingredients: recipe.ingredients,
+      checked: state.contains(index)
+          ? state.difference({index})
+          : {...state, index},
+    ));
+  }
 }

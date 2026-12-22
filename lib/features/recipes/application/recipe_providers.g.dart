@@ -61,11 +61,19 @@ final class RecipesRepositoryProvider
 String _$recipesRepositoryHash() => r'04979cccf072d6d7546f1d08a7acc26005f356cd';
 
 /// Alle Rezepte des Kontos, neueste zuerst.
+///
+/// Nicht `keepAlive`: Beim Neuladen behält Riverpod den letzten Stand, und ein
+/// anderes Konto sähe kurz fremde Rezepte. Die Tabs halten den Stream am Leben,
+/// bis die Sitzung endet.
 
 @ProviderFor(recipes)
 final recipesProvider = RecipesProvider._();
 
 /// Alle Rezepte des Kontos, neueste zuerst.
+///
+/// Nicht `keepAlive`: Beim Neuladen behält Riverpod den letzten Stand, und ein
+/// anderes Konto sähe kurz fremde Rezepte. Die Tabs halten den Stream am Leben,
+/// bis die Sitzung endet.
 
 final class RecipesProvider
     extends
@@ -76,13 +84,17 @@ final class RecipesProvider
         >
     with $FutureModifier<List<Recipe>>, $StreamProvider<List<Recipe>> {
   /// Alle Rezepte des Kontos, neueste zuerst.
+  ///
+  /// Nicht `keepAlive`: Beim Neuladen behält Riverpod den letzten Stand, und ein
+  /// anderes Konto sähe kurz fremde Rezepte. Die Tabs halten den Stream am Leben,
+  /// bis die Sitzung endet.
   RecipesProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'recipesProvider',
-        isAutoDispose: false,
+        isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -102,7 +114,7 @@ final class RecipesProvider
   }
 }
 
-String _$recipesHash() => r'd8beaa734359a4fad1fc05fac118cfd6dc6510e7';
+String _$recipesHash() => r'dec89ec854a6f6f1ab47a52a087211e970d16e50';
 
 /// Ein Rezept aus dem gemeinsamen Stream; `null`, wenn es nicht (mehr) existiert.
 

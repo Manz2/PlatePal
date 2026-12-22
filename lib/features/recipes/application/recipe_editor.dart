@@ -294,7 +294,9 @@ class RecipeEditor extends _$RecipeEditor {
   void delete() {
     final before = state.value?.before;
     if (before == null) return;
-    ref.read(recipeActionsProvider.notifier).delete(before);
+    // Stand von jetzt, damit „Rückgängig“ nichts Altes zurückholt.
+    final current = ref.read(recipeProvider(before.id)).value ?? before;
+    ref.read(recipeActionsProvider.notifier).delete(current);
   }
 
   static List<T> _moved<T>(List<T> rows, int from, int to) {

@@ -75,6 +75,8 @@ class RecipeActions extends _$RecipeActions {
   }
 
   Future<void> _track(Future<void> confirmed, {String? deletedId}) async {
+    // Nach einem Kontowechsel gilt `mounted` nur für diese `ref` nicht mehr.
+    final ref = this.ref;
     final logger = ref.read(appLoggerProvider);
     try {
       await confirmed;

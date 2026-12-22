@@ -62,7 +62,7 @@ final class RecipeEditorProvider
   }
 }
 
-String _$recipeEditorHash() => r'8c4aea541c20a6c068e0e458282c5655e258e28a';
+String _$recipeEditorHash() => r'f35daef4a338e6a36c01cd09041b80a11408e2b6';
 
 /// Entwurf im Editor. `null`, wenn es das Rezept nicht (mehr) gibt.
 ///

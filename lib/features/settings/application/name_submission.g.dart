@@ -50,7 +50,7 @@ final class NameSubmissionProvider
   }
 }
 
-String _$nameSubmissionHash() => r'0a093ab56d468d82993323fde4db8320a5f501e6';
+String _$nameSubmissionHash() => r'2dd8fbe7e5dd3f6d200328969eb3837f26c62f78';
 
 /// Speichert den Namen beim ersten Login, ohne auf den Server zu warten.
 /// Bleibt bestehen, weil die Seite schon mit dem lokalen Stand weitergeht:

@@ -30,7 +30,7 @@ flowchart TB
 ```
 
 ## Mandantenregel
-Alles Nutzerbezogene hängt an `currentUidProvider`. Ohne Konto liefern die Lese-Provider leer oder `null`. Geräte-Einstellungen (Aussehen, Sprache, Schriftgröße, Sortierung) gelten unabhängig vom Konto.
+Alles Nutzerbezogene hängt an `currentUidProvider`. Ohne Konto liefern die Lese-Provider leer oder `null`. `recipesProvider` ist nicht `keepAlive`, sonst zeigte er einem neuen Konto beim Laden den alten Stand. Geräte-Einstellungen (Aussehen, Sprache, Schriftgröße, Sortierung) gelten unabhängig vom Konto.
 
 ## Schreiben
 Schreibende Repository-Methoden wirken sofort auf die Streams, auch ohne Netz. Ihr Future endet erst mit der Bestätigung des Servers, deshalb wartet die UI nicht darauf. Lehnt der Server ab, trägt der Zustand der Aktion den Fehler, und er erscheint als Hinweis an der Stelle, an der gehandelt wurde.

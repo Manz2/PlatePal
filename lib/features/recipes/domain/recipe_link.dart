@@ -1,5 +1,8 @@
+/// Länger darf ein Link im Dokument nicht sein (`firestore.rules`).
+const maxLinkLength = 2000;
+
 /// Macht aus einer Eingabe die Adresse einer Webseite oder `null`, wenn sie
-/// keine ist. Ohne Schema gilt `https`.
+/// keine oder zu lang ist. Ohne Schema gilt `https`.
 Uri? parseWebLink(String input) {
   final text = input.trim();
   if (text.isEmpty || text.contains(RegExp(r'\s'))) return null;
@@ -14,5 +17,5 @@ Uri? parseWebLink(String input) {
   final host = uri.host;
   final valid =
       host.contains('.') && !host.startsWith('.') && !host.endsWith('.');
-  return valid ? uri : null;
+  return valid && '$uri'.length <= maxLinkLength ? uri : null;
 }

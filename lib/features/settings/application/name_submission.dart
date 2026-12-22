@@ -23,6 +23,8 @@ class NameSubmission extends _$NameSubmission {
   }
 
   void submit(String name) {
+    // Nach einem Kontowechsel gilt `mounted` nur für diese `ref` nicht mehr.
+    final ref = this.ref;
     final repository = ref.read(userProfileRepositoryProvider);
     if (repository == null) return;
     state = (name: name, failure: null);

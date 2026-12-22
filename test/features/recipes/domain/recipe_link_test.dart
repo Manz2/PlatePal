@@ -29,4 +29,13 @@ void main() {
       expect(parseWebLink(input), isNull);
     });
   }
+
+  test('ein Link, den die Regeln als zu lang ablehnen, gilt nicht', () {
+    const start = 'https://beispiel.de/';
+    final longest = start.padRight(maxLinkLength, 'a');
+    expect(parseWebLink(longest), isNotNull);
+    expect(parseWebLink('${longest}a'), isNull);
+    // Umlaute werden beim Speichern länger.
+    expect(parseWebLink('$start${'ä' * 400}'), isNull);
+  });
 }

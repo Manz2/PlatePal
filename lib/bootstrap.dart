@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'app/image_sync.dart';
 import 'core/config/app_config.dart';
+import 'core/error/provider_retry.dart';
 import 'core/images/image_store.dart';
 import 'core/settings/device_settings.dart';
 
@@ -33,6 +34,7 @@ Future<void> bootstrap() async {
 
   runApp(
     ProviderScope(
+      retry: retryWhenOffline,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         imageStoreProvider.overrideWith(createImageStore),

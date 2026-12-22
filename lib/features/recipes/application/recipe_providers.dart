@@ -22,7 +22,11 @@ RecipesRepository? recipesRepository(Ref ref) {
 }
 
 /// Alle Rezepte des Kontos, neueste zuerst.
-@Riverpod(keepAlive: true)
+///
+/// Nicht `keepAlive`: Beim Neuladen behält Riverpod den letzten Stand, und ein
+/// anderes Konto sähe kurz fremde Rezepte. Die Tabs halten den Stream am Leben,
+/// bis die Sitzung endet.
+@riverpod
 Stream<List<Recipe>> recipes(Ref ref) {
   if (ref.watch(currentUidProvider) == null) return Stream.value(const []);
   return ref.watch(recipesRepositoryProvider)!.watchAll();

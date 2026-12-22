@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_palette.dart';
 import '../app_text.dart';
+import '../text_length_formatter.dart';
 
 /// Eingabefeld in Pillenform mit Beschriftung darüber und Fehler darunter.
 class PillField extends StatelessWidget {
@@ -111,8 +112,7 @@ class PillField extends StatelessWidget {
             maxLines: maxLines,
             inputFormatters: [
               ...inputFormatters,
-              if (maxLength case final max?)
-                LengthLimitingTextInputFormatter(max),
+              if (maxLength case final max?) TextLengthFormatter(max),
             ],
             style: TextStyle(
               fontSize: 18,

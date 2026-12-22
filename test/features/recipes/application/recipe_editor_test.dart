@@ -7,6 +7,7 @@ import 'package:platepal/core/images/image_store.dart';
 import 'package:platepal/core/images/stored_image.dart';
 import 'package:platepal/core/time/clock_provider.dart';
 import 'package:platepal/features/auth/application/auth_providers.dart';
+import 'package:platepal/features/recipes/application/recipe_actions.dart';
 import 'package:platepal/features/recipes/application/recipe_editor.dart';
 import 'package:platepal/features/recipes/application/recipe_providers.dart';
 import 'package:platepal/features/recipes/domain/recipe.dart';
@@ -147,5 +148,15 @@ void main() {
   test('ein gelöschtes Rezept ergibt keinen Entwurf', () async {
     final (_, subscription) = await open(id: 'weg');
     expect(subscription.read().value, isNull);
+  });
+
+  test('Rückgängig nach dem Löschen holt den neuesten Stand zurück', () async {
+    final (editor, _) = await open(id: 'pizza');
+    final newer = samplePizza.copyWith(description: 'Von nebenan');
+    await repository.update(before: samplePizza, after: newer);
+    await pumpEventQueue();
+    editor.delete();
+    container.read(recipeActionsProvider.notifier).undoDelete();
+    expect(pizza(), newer);
   });
 }

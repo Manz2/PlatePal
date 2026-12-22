@@ -97,7 +97,7 @@ final class ImportResultProvider
   }
 }
 
-String _$importResultHash() => r'904296df7d60a32e64c491940b51f1c3ea886281';
+String _$importResultHash() => r'46c02af9e8743267fa9224a4f55739afda4ff1d1';
 
 /// Ergebnis des letzten Imports, das der Editor übernimmt.
 

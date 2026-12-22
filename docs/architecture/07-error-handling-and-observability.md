@@ -18,6 +18,8 @@
 - **Kein `catch (_) {}`.** Ein Fehler geht als `Failure` an die UI oder an den `AppLogger`.
 - Texte kommen aus den ARB-Dateien, nie aus Exceptions. Rückmeldungen stehen dort, wo gehandelt wurde.
 
+- Provider wiederholen nur `NetworkFailure` von selbst (`retryWhenOffline`). Andere Fehler stehen sofort da, neu versucht wird auf Knopfdruck.
+
 ## Verhalten ohne Netz
 | Bereich | Verhalten |
 |---|---|

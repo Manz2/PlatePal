@@ -96,7 +96,14 @@ class AppHarness {
           recipeImportRepositoryProvider.overrideWithValue(app.imports),
           ...overrides,
         ],
-        child: PlatePalApp(router: router),
+        // Wie in `App`: Die UID ist immer beobachtet, auch zwischen Seiten.
+        child: Consumer(
+          builder: (_, ref, child) {
+            ref.watch(currentUidProvider);
+            return child!;
+          },
+          child: PlatePalApp(router: router),
+        ),
       ),
     );
     if (settle) await tester.pumpAndSettle();

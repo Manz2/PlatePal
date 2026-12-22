@@ -31,7 +31,11 @@ RecipeImportRepository? recipeImportRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 class ImportResult extends _$ImportResult {
   @override
-  ImportedRecipe? build() => null;
+  ImportedRecipe? build() {
+    // Ein anderes Konto erbt kein Ergebnis.
+    ref.watch(currentUidProvider);
+    return null;
+  }
 
   void set(ImportedRecipe result) => state = result;
 
