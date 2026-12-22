@@ -1,0 +1,114 @@
+# Release-Builds für die Stores. Es gibt keinen automatischen Auslöser, jeder
+# Lauf wird in Codemagic von Hand gestartet. Einrichtung: docs/release.md
+definitions:
+  scripts:
+    - &flutter_checks
+      name: Analyse und Tests
+      script: |
+        set -e
+        flutter pub get
+        flutter analyze
+        # Die Bildvergleiche laufen in GitHub Actions auf Linux.
+        flutter test --exclude-tags golden
+
+workflows:
+  ios-testflight:
+    name: iOS (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    integrations:
+      app_store_connect: Codemagic_01
+
+    environment:
+      flutter: 3.50.4
+      groups:
+        # Enthält APP_STORE_APPLE_ID, die Nummer der App in App Store Connect.
+        - platepal
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.platePal.ios
+
+    scripts:
+      - *flutter_checks
+      - name: Signatur vorbereiten
+        script: |
+          keychain initialize
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: IPA bauen
+        script: |
+          set -e
+          if [ -z "$APP_STORE_APPLE_ID" ]; then
+            echo "APP_STORE_APPLE_ID fehlt in der Codemagic-Gruppe 'platepal'." >&2
+            exit 1
+          fi
+          # TestFlight verlangt eine neue Build-Nummer: letzte hochgeladene + 1.
+          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number \
+            --platform=IOS "$APP_STORE_APPLE_ID") || LATEST_BUILD=0
+          flutter build ipa --release \
+            --build-number=$((LATEST_BUILD + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist
+      - name: dSYMs zu Crashlytics hochladen
+        script: |
+          set -e
+          # Ohne dSYMs sind iOS-Stacktraces in Crashlytics nicht symbolisiert.
+          DSYM_DIR="$CM_BUILD_DIR/build/ios/archive/Runner.xcarchive/dSYMs"
+          if [ ! -d "$DSYM_DIR" ]; then
+            echo "Keine dSYMs gefunden unter $DSYM_DIR" >&2
+            exit 1
+          fi
+          BUILD_DIR=$(xcodebuild -showBuildSettings -workspace ios/Runner.xcworkspace \
+            -scheme Runner -configuration Release -sdk iphoneos \
+            | sed -n 's/^ *BUILD_DIR = //p' | head -n 1)
+          UPLOAD_SYMBOLS="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols"
+          if [ ! -x "$UPLOAD_SYMBOLS" ]; then
+            UPLOAD_SYMBOLS="$CM_BUILD_DIR/ios/Pods/FirebaseCrashlytics/upload-symbols"
+          fi
+          find "$DSYM_DIR" -name "*.dSYM" -print0 | xargs -0 -I{} "$UPLOAD_SYMBOLS" \
+            -gsp "$CM_BUILD_DIR/ios/Runner/GoogleService-Info.plist" -p ios {}
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-release:
+    name: Android (App Bundle)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    environment:
+      flutter: 3.50.4
+      java: 21
+      groups:
+        # Enthält GOOGLE_SERVICES_JSON, den Inhalt von google-services.json.
+        - platepal
+      android_signing:
+        - platepal_upload
+
+    scripts:
+      - *flutter_checks
+      - name: Firebase und Signatur vorbereiten
+        script: |
+          set -e
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "GOOGLE_SERVICES_JSON fehlt in der Codemagic-Gruppe 'platepal'." >&2
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          cat > android/key.properties <<EOF
+          storeFile=$CM_KEYSTORE_PATH
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          keyPassword=$CM_KEY_PASSWORD
+          EOF
+      - name: App Bundle bauen
+        # Die alte App hatte Versionscode 3, der Abstand hält die Nummern eindeutig.
+        script: flutter build appbundle --release --build-number=$((PROJECT_BUILD_NUMBER + 100))
+
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab

@@ -10,6 +10,7 @@ Eigene Rezepte sammeln und kochen, für iOS und Android. Neue Rezepte liest die 
 | Architektur | [docs/architecture](docs/architecture/README.md) |
 | Entscheidungen | [docs/adr](docs/adr/README.md) |
 | Design | [docs/mockups](docs/mockups/) |
+| Release | [docs/release.md](docs/release.md) |
 
 ## Entwickeln
 

@@ -335,9 +335,9 @@ Es gibt genau ein Release, und zwar 3.0.0 am Ende von Phase 4. Die Phasen davor 
 | --- | --- | --- |
 | 0 | Firebase-Tarif, aktive Regeln und Sicherung klären | Tarif geklärt (Blaze), Rest offen |
 | 1 | `v2.4.0` mergen (`b2bcddf`), neues Fundament mit CI | fertig |
-| 2 | Firestore, Regeln, Repositories, Bilder, KI-Import, Umzugsskript | in Arbeit |
-| 3 | Oberfläche „A Teller“ Screen für Screen | in Arbeit |
-| 4 | Test auf echten Geräten, Store-Prüfung, Datenumzug, Release 3.0.0 | offen |
+| 2 | Firestore, Regeln, Repositories, Bilder, KI-Import, Umzugsskript | gebaut und im Emulator getestet, nicht deployt |
+| 3 | Oberfläche „A Teller“ Screen für Screen | fertig |
+| 4 | Test auf echten Geräten, Store-Prüfung, Datenumzug, Release 3.0.0 | offen, Ablauf in [release.md](release.md) |
 | 5 | Ausbau nach 3.0.0: Teilen, Benachrichtigungen, erzeugte Bilder | offen |
 
 ### Offene Issues und ihre Phase

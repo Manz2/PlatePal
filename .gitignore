@@ -26,6 +26,9 @@ test/**/failures/
 env/*.json
 !env/example.json
 android/app/google-services.json
+android/key.properties
+*.jks
+*.keystore
 functions/.env
 functions/.env.*
 !functions/.env.example
