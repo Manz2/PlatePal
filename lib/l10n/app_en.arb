@@ -238,8 +238,42 @@
   "pendingCount": "{count, plural, =1{1 change waiting for network} other{{count} changes waiting for network}}",
   "editorMissing": "{count, plural, =1{One detail is missing.} other{{count} details are missing.}}",
   "cookFor": "{count, plural, =1{For 1 serving} other{For {count} servings}}",
-  "cookTimerMinutes": "{count, plural, =1{Start 1 minute} other{Start {count} minutes}}",
   "minutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
   "authVerifyOptionalTitle": "Confirm your email",
-  "loadFailedTitle": "That didn’t work"
+  "loadFailedTitle": "That didn’t work",
+  "hours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookTimerStartFor": "Start {duration}",
+  "@cookTimerStartFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookTimerRemaining": "Timer, {time} left",
+  "@cookTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookNoSteps": "This recipe has no steps yet.",
+  "recipeLinkFailed": "The page can’t be opened.",
+  "recipePhotosEmpty": "There are no pictures here."
 }

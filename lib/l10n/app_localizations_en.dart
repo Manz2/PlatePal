@@ -814,17 +814,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cookTimerMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Start $count minutes',
-      one: 'Start 1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String minutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -836,5 +825,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get loadFailedTitle => 'That didn’t work';
+  String hours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds',
+      one: '1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookTimerStartFor(String duration) {
+    return 'Start $duration';
+  }
+
+  @override
+  String cookTimerRemaining(String time) {
+    return 'Timer, $time left';
+  }
+
+  @override
+  String get cookNoSteps => 'This recipe has no steps yet.';
+
+  @override
+  String get recipeLinkFailed => 'The page can’t be opened.';
+
+  @override
+  String get recipePhotosEmpty => 'There are no pictures here.';
 }
