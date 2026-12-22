@@ -9,7 +9,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
+import 'app/image_sync.dart';
 import 'core/config/app_config.dart';
+import 'core/images/image_store.dart';
 import 'core/settings/device_settings.dart';
 
 /// Startet die App: Firebase, Crashlytics, App Check, Geräte-Einstellungen,
@@ -31,7 +33,10 @@ Future<void> bootstrap() async {
 
   runApp(
     ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        imageStoreProvider.overrideWith(createImageStore),
+      ],
       child: const App(),
     ),
   );
