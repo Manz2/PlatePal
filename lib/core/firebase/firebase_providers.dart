@@ -27,8 +27,13 @@ FirebaseFirestore firestore(Ref ref) {
   return firestore;
 }
 
+/// Ohne Netz gibt Storage schnell auf statt erst nach zehn Minuten; die
+/// Warteschlange der Bilder versucht es später erneut.
 @Riverpod(keepAlive: true)
-FirebaseStorage firebaseStorage(Ref ref) => FirebaseStorage.instance;
+FirebaseStorage firebaseStorage(Ref ref) => FirebaseStorage.instance
+  ..setMaxUploadRetryTime(const Duration(minutes: 1))
+  ..setMaxDownloadRetryTime(const Duration(seconds: 20))
+  ..setMaxOperationRetryTime(const Duration(seconds: 20));
 
 @Riverpod(keepAlive: true)
 FirebaseFunctions firebaseFunctions(Ref ref) =>

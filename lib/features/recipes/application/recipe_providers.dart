@@ -1,6 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/error/app_logger.dart';
+import '../../../core/firebase/firebase_providers.dart';
 import '../../auth/application/auth_providers.dart';
+import '../data/firestore_recipes_repository.dart';
 import '../domain/recipe.dart';
 import '../domain/recipes_repository.dart';
 
@@ -8,8 +11,15 @@ part 'recipe_providers.g.dart';
 
 /// `null` ohne angemeldetes Konto.
 @Riverpod(keepAlive: true)
-RecipesRepository? recipesRepository(Ref ref) =>
-    throw UnimplementedError('recipesRepositoryProvider fehlt noch');
+RecipesRepository? recipesRepository(Ref ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return null;
+  return FirestoreRecipesRepository(
+    ref.watch(firestoreProvider),
+    uid,
+    logger: ref.watch(appLoggerProvider),
+  );
+}
 
 /// Alle Rezepte des Kontos, neueste zuerst.
 @Riverpod(keepAlive: true)

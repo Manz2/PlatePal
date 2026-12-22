@@ -8,17 +8,20 @@ part of 'image_store.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Bilder des angemeldeten Kontos.
+/// Bilder des angemeldeten Kontos. `core` kennt die Anmeldung nicht, deshalb
+/// setzt `bootstrap.dart` die Umsetzung aus `app/image_sync.dart` ein.
 
 @ProviderFor(imageStore)
 final imageStoreProvider = ImageStoreProvider._();
 
-/// Bilder des angemeldeten Kontos.
+/// Bilder des angemeldeten Kontos. `core` kennt die Anmeldung nicht, deshalb
+/// setzt `bootstrap.dart` die Umsetzung aus `app/image_sync.dart` ein.
 
 final class ImageStoreProvider
     extends $FunctionalProvider<ImageStore, ImageStore, ImageStore>
     with $Provider<ImageStore> {
-  /// Bilder des angemeldeten Kontos.
+  /// Bilder des angemeldeten Kontos. `core` kennt die Anmeldung nicht, deshalb
+  /// setzt `bootstrap.dart` die Umsetzung aus `app/image_sync.dart` ein.
   ImageStoreProvider._()
     : super(
         from: null,
@@ -52,7 +55,7 @@ final class ImageStoreProvider
   }
 }
 
-String _$imageStoreHash() => r'35b5053a19502c5aa9adcc051c40767d352c81f7';
+String _$imageStoreHash() => r'c80f8365047172cdecffae68d97b4ea3d898b9d9';
 
 /// Datei zu einem Storage-Pfad.
 

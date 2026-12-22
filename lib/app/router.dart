@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../core/config/update_required.dart';
 import '../features/auth/application/email_verification.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/password_reset_screen.dart';
@@ -30,11 +31,23 @@ export 'routes.dart';
 part 'router.g.dart';
 
 /// Wohin der Zustand des Kontos führt.
-enum AppGate { splash, signedOut, registering, verifyEmail, name, app }
+enum AppGate {
+  updateRequired,
+  splash,
+  signedOut,
+  registering,
+  verifyEmail,
+  name,
+  app,
+}
 
-/// Fasst Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
+/// Fasst Mindestversion, Anmeldung, Bestätigung und Profil zu einer Entscheidung zusammen.
 @Riverpod(keepAlive: true)
 AppGate appGate(Ref ref) {
+  // Solange die Antwort fehlt oder ausbleibt, geht es normal weiter.
+  if (ref.watch(updateRequiredProvider).value ?? false) {
+    return AppGate.updateRequired;
+  }
   switch (ref.watch(authDestinationProvider)) {
     case AuthDestination.loading:
       return AppGate.splash;
@@ -57,6 +70,7 @@ AppGate appGate(Ref ref) {
 @visibleForTesting
 String? gateRedirect(AppGate gate, String location) {
   final target = switch (gate) {
+    AppGate.updateRequired => Routes.updateRequired,
     AppGate.splash => Routes.splash,
     AppGate.signedOut => switch (location) {
       Routes.login || Routes.register || Routes.passwordReset => null,
@@ -66,6 +80,7 @@ String? gateRedirect(AppGate gate, String location) {
     AppGate.verifyEmail => Routes.verifyEmail,
     AppGate.name => Routes.name,
     AppGate.app => switch (location) {
+      Routes.updateRequired ||
       Routes.splash ||
       Routes.login ||
       Routes.register ||

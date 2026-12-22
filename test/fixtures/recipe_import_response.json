@@ -1,0 +1,17 @@
+{
+  "title": "Pfannkuchen",
+  "description": "Dünn und goldbraun.",
+  "servings": 4,
+  "totalMinutes": 30,
+  "ingredients": [
+    { "name": "Mehl", "quantity": 250, "unit": "g", "rawAmount": "250 g", "uncertain": false },
+    { "name": "Milch", "quantity": 0.5, "unit": "l", "rawAmount": "1/2 l", "uncertain": true },
+    { "name": "Salz", "quantity": null, "unit": null, "rawAmount": "etwas", "uncertain": false }
+  ],
+  "steps": [
+    { "text": "Alles zu einem glatten Teig verrühren.", "uncertain": false },
+    { "text": "In der Pfanne von beiden Seiten backen.", "uncertain": true }
+  ],
+  "diets": ["vegetarian"],
+  "sourceUrl": null
+}

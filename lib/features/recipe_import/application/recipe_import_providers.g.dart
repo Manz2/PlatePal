@@ -59,7 +59,7 @@ final class RecipeImportRepositoryProvider
 }
 
 String _$recipeImportRepositoryHash() =>
-    r'bb6af7d0b1b28bbf9deba41eb000ba5a6d74e0ec';
+    r'78e0a5c377588e467a63209c98bf313632d24168';
 
 /// Ergebnis des letzten Imports, das der Editor übernimmt.
 

@@ -13,6 +13,11 @@ part 'image_store.g.dart';
 abstract interface class ImageStore {
   /// Verkleinert die Datei [localPath], legt Bild und Vorschau unter [folder]
   /// ab und reiht den Upload ein. Braucht kein Netz.
+  ///
+  /// [folder] ist `recipes/{recipeId}` oder `profile`; `users/{uid}/` setzt der
+  /// Store selbst davor. Die Pfade im Ergebnis sind vollständig und gehören so
+  /// ins Dokument. Ein Profilbild gibt es nur in 400 px, dort sind beide Pfade
+  /// gleich.
   Future<StoredImage> add({required String localPath, required String folder});
 
   /// Lokale Datei zu einem Storage-Pfad, bei Bedarf heruntergeladen.
@@ -21,20 +26,24 @@ abstract interface class ImageStore {
   /// Storage-Pfade, die noch auf den Upload warten.
   Stream<Set<String>> watchPending();
 
-  /// Verwirft ein Bild, das in keinem Dokument steht.
+  /// Verwirft ein Bild, das in keinem Dokument (mehr) steht. Klappt das
+  /// Löschen auf dem Server nicht, räumt dort die tägliche Function auf.
   Future<void> discard(StoredImage image);
 
   /// Nimmt offene Uploads wieder auf.
   Future<void> resume();
 
-  /// Löscht Dateien und Warteschlange auf diesem Gerät (Abmelden).
+  /// Löscht Dateien und Warteschlange auf diesem Gerät (Abmelden). Noch nicht
+  /// hochgeladene Bilder sind danach verloren. Ist die Sitzung schon beendet,
+  /// betrifft es alle Konten auf dem Gerät.
   Future<void> clear();
 }
 
-/// Bilder des angemeldeten Kontos.
+/// Bilder des angemeldeten Kontos. `core` kennt die Anmeldung nicht, deshalb
+/// setzt `bootstrap.dart` die Umsetzung aus `app/image_sync.dart` ein.
 @Riverpod(keepAlive: true)
 ImageStore imageStore(Ref ref) =>
-    throw UnimplementedError('imageStoreProvider ist noch nicht verdrahtet');
+    throw UnimplementedError('imageStoreProvider: Override fehlt');
 
 /// Datei zu einem Storage-Pfad.
 @riverpod

@@ -105,13 +105,21 @@ final class FirestoreProvider
 
 String _$firestoreHash() => r'08de5bffcf541b19a73e4414032f8e23e004f092';
 
+/// Ohne Netz gibt Storage schnell auf statt erst nach zehn Minuten; die
+/// Warteschlange der Bilder versucht es später erneut.
+
 @ProviderFor(firebaseStorage)
 final firebaseStorageProvider = FirebaseStorageProvider._();
+
+/// Ohne Netz gibt Storage schnell auf statt erst nach zehn Minuten; die
+/// Warteschlange der Bilder versucht es später erneut.
 
 final class FirebaseStorageProvider
     extends
         $FunctionalProvider<FirebaseStorage, FirebaseStorage, FirebaseStorage>
     with $Provider<FirebaseStorage> {
+  /// Ohne Netz gibt Storage schnell auf statt erst nach zehn Minuten; die
+  /// Warteschlange der Bilder versucht es später erneut.
   FirebaseStorageProvider._()
     : super(
         from: null,
@@ -145,7 +153,7 @@ final class FirebaseStorageProvider
   }
 }
 
-String _$firebaseStorageHash() => r'4d34fbbd82ac849c74805e19a05079afa5e20cad';
+String _$firebaseStorageHash() => r'30fbf35c37014c07a3b733d47954f1483a5b0731';
 
 @ProviderFor(firebaseFunctions)
 final firebaseFunctionsProvider = FirebaseFunctionsProvider._();

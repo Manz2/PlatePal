@@ -58,7 +58,7 @@ final class RecipesRepositoryProvider
   }
 }
 
-String _$recipesRepositoryHash() => r'49b0cc5ab0ece7a622f7f57ac7b21229540f3b59';
+String _$recipesRepositoryHash() => r'04979cccf072d6d7546f1d08a7acc26005f356cd';
 
 /// Alle Rezepte des Kontos, neueste zuerst.
 

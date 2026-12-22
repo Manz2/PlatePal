@@ -59,7 +59,7 @@ final class UserProfileRepositoryProvider
 }
 
 String _$userProfileRepositoryHash() =>
-    r'15e9f941ae7b390aeddf00a3724f7125cfcc141e';
+    r'7703d41fdd31052660a88af9b95700b703453aa2';
 
 /// Profil des angemeldeten Kontos; `null`, solange kein Name vergeben ist.
 
