@@ -73,9 +73,9 @@ class AppNavBar extends StatelessWidget {
           type: MaterialType.transparency,
           child: Padding(
             padding: const EdgeInsets.all(4),
-            // Fünf Tabs müssen nebeneinander passen: Schrift höchstens 1,3-fach.
+            // Fünf Tabs müssen nebeneinander passen: Schrift höchstens 1,12-fach.
             child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.3,
+              maxScaleFactor: 1.12,
               child: Row(
                 children: [
                   for (final (i, (icon, label)) in items.indexed)
