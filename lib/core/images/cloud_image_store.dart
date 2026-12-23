@@ -50,6 +50,10 @@ final class CloudImageStore implements ImageStore {
   final _changes = StreamController<Set<String>>.broadcast();
   final _files = <String, Future<File>>{};
   final _rejections = <String, int>{};
+
+  /// Dateien, die gerade entstehen und noch nicht in der Warteschlange stehen.
+  /// Das Aufräumen darf sie nicht löschen.
+  final _writing = <String>{};
   Future<void>? _running;
   Timer? _retry;
   var _attempt = 0;
@@ -79,6 +83,7 @@ final class CloudImageStore implements ImageStore {
         image.thumbPath: thumbMaxEdge,
         if (!thumbOnly) image.path: imageMaxEdge,
       };
+      _writing.addAll(edges.keys);
       try {
         for (final MapEntry(key: path, value: edge) in edges.entries) {
           final target = cache.file(_name(path));
@@ -96,6 +101,8 @@ final class CloudImageStore implements ImageStore {
           await cache.delete(_name(path));
         }
         rethrow;
+      } finally {
+        _writing.removeAll(edges.keys);
       }
       _notify(queue);
       unawaited(
@@ -125,6 +132,7 @@ final class CloudImageStore implements ImageStore {
 
     await target.parent.create(recursive: true);
     final partial = File('${target.path}.part');
+    _writing.add('$path.part');
     try {
       await _remote.download(path, partial);
       if (_isOver(session)) throw const Failure.permission();
@@ -132,6 +140,8 @@ final class CloudImageStore implements ImageStore {
     } on Object {
       if (partial.existsSync()) await partial.delete();
       rethrow;
+    } finally {
+      _writing.remove('$path.part');
     }
     unawaited(_trim([target]));
     return target;
@@ -285,7 +295,9 @@ final class CloudImageStore implements ImageStore {
       final (:queue, :cache) = await _ready;
       await cache.trim(
         added: added,
-        keep: (name) => queue.contains('$_prefix$name'),
+        keep: (name) =>
+            queue.contains('$_prefix$name') ||
+            _writing.contains('$_prefix$name'),
       );
     } on FileSystemException catch (error, stack) {
       _logger.warning('Bilder nicht aufgeräumt', error, stack);
