@@ -150,7 +150,10 @@ class _LinkForm extends StatelessWidget {
                 ),
               ),
             ),
+          // Ohne Schlüssel baut Flutter das Formular neu auf, sobald der Teller
+          // verschwindet. Dann verliert das Feld den Fokus und die Tastatur geht zu.
           Positioned.fill(
+            key: const ValueKey('form'),
             child: ScrollableFill(
               top: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 9, 24, 0),

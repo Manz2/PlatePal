@@ -4,6 +4,8 @@
 
 Das ganze Bild geht an die KI. Texterkennung auf dem Gerät gibt es nicht mehr. Quellen: Foto oder Screenshot, handschriftlicher Zettel (auch mehrere Fotos), Link.
 
+Fotos kommen aus der Kamera oder der Galerie. Beides steht überall zur Wahl, wo ein Foto-Import beginnt oder nach einem unlesbaren Foto neu startet.
+
 ## Ablauf
 1. App verkleinert die Fotos auf 1.600 px und lädt sie nach `users/{uid}/imports/{importId}/`.
 2. App ruft die Callable Function `recipeImport` (`europe-west3`) auf.

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/error/failure.dart';
@@ -45,6 +47,9 @@ class PlatePage extends StatelessWidget {
   final String message;
   final List<Widget> actions;
 
+  /// Höhe der Knöpfe ab dem dritten, mit Abstand.
+  double get _extraActions => math.max(0, actions.length - 2) * 72.0;
+
   @override
   Widget build(BuildContext context) => ColorPage(
     tone: tone,
@@ -58,10 +63,8 @@ class PlatePage extends StatelessWidget {
           Center(
             child: EmptyPlate(
               // Auf kleinen Schirmen weicht der Teller, nicht der Text.
-              size: (MediaQuery.sizeOf(context).height - 514).clamp(
-                150,
-                maxPlateSize,
-              ),
+              size: (MediaQuery.sizeOf(context).height - 514 - _extraActions)
+                  .clamp(150, maxPlateSize),
               child: plate,
             ),
           ),

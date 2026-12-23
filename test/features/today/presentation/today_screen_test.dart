@@ -102,15 +102,17 @@ void main() {
   testWidgets('auf einem normalen Handy passt alles ohne Scrollen', (
     tester,
   ) async {
-    await AppHarness.pump(
-      tester,
-      location: Routes.today,
-      recipes: [samplePizza],
-    );
-    final position = tester
-        .state<ScrollableState>(find.byType(Scrollable).first)
-        .position;
-    expect(position.maxScrollExtent, 0);
+    for (final recipes in [
+      [samplePizza],
+      const <Recipe>[],
+    ]) {
+      await AppHarness.pump(tester, location: Routes.today, recipes: recipes);
+      final position = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position;
+      expect(position.maxScrollExtent, 0);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('„Das koch ich“ öffnet das Rezept', (tester) async {
@@ -128,6 +130,7 @@ void main() {
   testWidgets('ohne Rezepte führen die Knöpfe zum Import', (tester) async {
     for (final (label, path) in const [
       ('Rezept abfotografieren', Routes.importPhoto),
+      ('Bild aus der Galerie', Routes.importPhoto),
       ('Link einfügen', Routes.importLink),
     ]) {
       final app = await AppHarness.pump(tester, location: Routes.today);

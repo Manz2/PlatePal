@@ -17,9 +17,11 @@ import '../domain/imported_recipe.dart';
 import 'import_views.dart';
 
 /// Liest die ausgewählten Fotos. Ohne Fotos (Aufruf von „Heute“) öffnet sich
-/// zuerst die Kamera.
+/// zuerst die Kamera oder mit [fromGallery] die Galerie.
 class PhotoImportScreen extends ConsumerStatefulWidget {
-  const PhotoImportScreen({super.key});
+  const PhotoImportScreen({this.fromGallery = false, super.key});
+
+  final bool fromGallery;
 
   @override
   ConsumerState<PhotoImportScreen> createState() => _PhotoImportScreenState();
@@ -39,7 +41,11 @@ class _PhotoImportScreenState extends ConsumerState<PhotoImportScreen> {
     if (!mounted) return;
     final photos = ref.read(importPhotosProvider);
     if (photos.isEmpty) {
-      await _pick((notifier) => notifier.fromCamera(), leaveOnCancel: true);
+      await _pick(
+        (notifier) =>
+            widget.fromGallery ? notifier.fromGallery() : notifier.fromCamera(),
+        leaveOnCancel: true,
+      );
     } else {
       _start();
     }
@@ -116,6 +122,7 @@ class _PhotoImportScreenState extends ConsumerState<PhotoImportScreen> {
         ),
         onRetry: () => unawaited(ref.read(_import.notifier).retry()),
         onChange: () => unawaited(_pick((notifier) => notifier.fromCamera())),
+        onGallery: () => unawaited(_pick((notifier) => notifier.fromGallery())),
         onWrite: _write,
       );
     }
