@@ -1,6 +1,6 @@
 # 11 – KI-Import
 
-> **Status:** Function mit gefälschtem Modell getestet und im echten Projekt bereitgestellt. Mit echten Rezepten und dem echten Modell ist nichts geprüft. Dieses Dokument ist der Vertrag zwischen App und Function.
+> **Status:** im echten Projekt aktiv. Der Foto-Import klappt auf dem iPhone, Links und Handschrift sind dort noch nicht geprüft. Dieses Dokument ist der Vertrag zwischen App und Function.
 
 Das ganze Bild geht an die KI. Texterkennung auf dem Gerät gibt es nicht mehr. Quellen: Foto oder Screenshot, handschriftlicher Zettel (auch mehrere Fotos), Link.
 
