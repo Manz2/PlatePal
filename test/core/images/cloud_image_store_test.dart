@@ -292,6 +292,27 @@ void main() {
           .whereType<File>();
       expect(files, hasLength(4));
     });
+
+    test('ein gerade entstehendes Bild wird nicht weggeräumt', () async {
+      File local(String name) => File(p.join(root.path, 'a/files', name));
+      const other = 'users/a/recipes/r/anderes.jpg';
+      remote.files[other] = 'schon auf dem Server';
+      final gate = compressor.gate = Completer();
+      final store = open(cacheLimitBytes: 1);
+      final adding = add(store);
+      final thumb = local('recipes/r/i0_thumb.jpg');
+      await eventually(thumb.existsSync);
+
+      // Der Download stößt das Aufräumen an.
+      await store.file(other);
+      await eventually(() => !local('recipes/r/anderes.jpg').existsSync());
+      expect(thumb.existsSync(), isTrue);
+
+      gate.complete();
+      await adding;
+      await uploaded(store);
+      expect(remote.files.keys, containsAll([image.path, image.thumbPath]));
+    });
   });
 
   group('discard', () {

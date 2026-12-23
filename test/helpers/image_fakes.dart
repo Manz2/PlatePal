@@ -9,6 +9,9 @@ import 'package:platepal/core/images/remote_images.dart';
 class FakeImageCompressor implements ImageCompressor {
   Exception? error;
 
+  /// Hält nach dem Schreiben an.
+  Completer<void>? gate;
+
   @override
   Future<void> compress({
     required String source,
@@ -17,6 +20,7 @@ class FakeImageCompressor implements ImageCompressor {
   }) async {
     if (error case final error?) throw error;
     await File(target).writeAsString('$source@$maxEdge');
+    if (gate case final gate?) await gate.future;
   }
 }
 
