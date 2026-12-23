@@ -30,7 +30,9 @@ firebase deploy --project platepal-manz --only firestore:indexes
 firebase deploy --project platepal-manz --only functions:onUserDeleted
 firebase deploy --project platepal-manz --only functions:recipeImport
 ```
-**Storage-Regeln noch nicht ersetzen.** Die neuen Regeln sperren die Ordner der alten App, sie könnte dann keine Bilder mehr hochladen. Bis zum Stichtag müssen alte und neue Regeln zusammen gelten. Wie, hängt von den aktiven Regeln ab.
+**Storage-Regeln noch nicht ersetzen.** Die neuen Regeln sperren die Ordner der alten App, sie könnte dann keine Bilder mehr hochladen. Zum Testen genügen die aktiven Regeln, die Ordner von 3.0.0 sind darin schon erlaubt.
+
+Datenbank und Firestore-Regeln lassen sich auch ohne Computer in der Firebase-Konsole einrichten: Datenbank `(default)` in `europe-west3` anlegen, dann den Inhalt von [`firestore.rules`](../firestore.rules) unter „Regeln“ einfügen. Solange die Datenbank fehlt, zeigt die App „Kein Netz in der Küche“.
 
 ## 2. Auf echten Geräten testen
 Beide Builds in Codemagic starten und über TestFlight und den internen Test im Play Store verteilen. Mit einem **neuen Testkonto** arbeiten, nicht mit einem, das umziehen soll.
