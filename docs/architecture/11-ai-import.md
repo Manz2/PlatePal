@@ -1,6 +1,6 @@
 # 11 – KI-Import
 
-> **Status:** im echten Projekt aktiv. Der Foto-Import klappt auf dem iPhone, Links und Handschrift sind dort noch nicht geprüft. Die knappe Wiedergabe ist gebaut, aber dort noch nicht bereitgestellt. Dieses Dokument ist der Vertrag zwischen App und Function.
+> **Status:** im echten Projekt aktiv. Der Foto-Import klappt auf dem iPhone, Links und Handschrift sind dort noch nicht geprüft. Die knappe Wiedergabe ist seit dem 23.12.2026 bereitgestellt, ihre Qualität noch nicht geprüft. Dieses Dokument ist der Vertrag zwischen App und Function.
 
 Das ganze Bild geht an die KI. Texterkennung auf dem Gerät gibt es nicht mehr. Quellen: Foto oder Screenshot, handschriftlicher Zettel (auch mehrere Fotos), Link.
 
