@@ -129,7 +129,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   bool get isDark => brightness == Brightness.dark;
 
-  /// Farbe zum Farbplatz eines Rezepts (`recipeColorSlotsProvider`).
+  /// Farbe zum Farbplatz eines Rezepts (`colorSlotAt`).
   Tone band(int slot) =>
       [spinach, mustard, rose, tomato, sky, lastBand][slot % 6];
 

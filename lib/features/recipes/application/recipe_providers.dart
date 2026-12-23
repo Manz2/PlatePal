@@ -37,15 +37,3 @@ Stream<List<Recipe>> recipes(Ref ref) {
 AsyncValue<Recipe?> recipe(Ref ref, String id) => ref
     .watch(recipesProvider)
     .whenData((all) => all.where((recipe) => recipe.id == id).firstOrNull);
-
-/// Farbplatz jedes Rezepts. Ältere Rezepte behalten ihren Platz, wenn neue
-/// dazukommen, und Nachbarn in der Liste haben verschiedene Farben.
-@riverpod
-Map<String, int> recipeColorSlots(Ref ref) {
-  final all = [...?ref.watch(recipesProvider).value]
-    ..sort((a, b) {
-      final byDate = a.createdAt.compareTo(b.createdAt);
-      return byDate != 0 ? byDate : a.id.compareTo(b.id);
-    });
-  return {for (final (index, recipe) in all.indexed) recipe.id: index};
-}

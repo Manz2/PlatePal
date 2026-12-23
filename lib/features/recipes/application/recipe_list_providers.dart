@@ -69,3 +69,19 @@ bool recipeListHiddenByFilter(Ref ref) {
     filter.copyWith(diets: const {}),
   ).any((item) => !item.isDeleted);
 }
+
+/// Farbplatz jedes Rezepts in der ungefilterten Liste, für Screens außerhalb
+/// der Liste.
+@riverpod
+Map<String, int> recipeColorSlots(Ref ref) {
+  final items = ref.watch(recipeSearchIndexProvider).value ?? const [];
+  return {
+    for (final (index, item) in items.indexed)
+      item.recipe.id: colorSlotAt(index, items.length),
+  };
+}
+
+/// Farbplatz an einer Stelle der sichtbaren Liste, damit sich die Farben bei
+/// jeder Sortierung und Suche regelmäßig abwechseln. Gezählt wird von unten:
+/// Kommt oben ein neues Rezept dazu, behalten die anderen ihre Farbe.
+int colorSlotAt(int index, int length) => length - 1 - index;
