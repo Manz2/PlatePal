@@ -1,6 +1,6 @@
 # 11 – KI-Import
 
-> **Status:** im echten Projekt aktiv. Der Foto-Import klappt auf dem iPhone, Links und Handschrift sind dort noch nicht geprüft. Dieses Dokument ist der Vertrag zwischen App und Function.
+> **Status:** im echten Projekt aktiv. Der Foto-Import klappt auf dem iPhone, Links und Handschrift sind dort noch nicht geprüft. Die knappe Wiedergabe ist gebaut, aber dort noch nicht bereitgestellt. Dieses Dokument ist der Vertrag zwischen App und Function.
 
 Das ganze Bild geht an die KI. Texterkennung auf dem Gerät gibt es nicht mehr. Quellen: Foto oder Screenshot, handschriftlicher Zettel (auch mehrere Fotos), Link.
 
@@ -39,6 +39,7 @@ Antwort:
 - `quantity` ist eine Dezimalzahl mit höchstens 3 Nachkommastellen. Bei Spannen („2-3 Zehen“) ist sie `null`, `rawAmount` behält den Text.
 - `sourceUrl` ist der angefragte Link ohne `#…`, bei Fotos `null`.
 - Texte bleiben in der Sprache der Quelle.
+- Die KI fasst knapp zusammen: `description` enthält nur nützliche Tipps und ist sonst leer, `steps` sind kurze Arbeitsschritte. Einleitungen und Geschichten fallen weg. Zutaten, Mengen, Zeiten, Temperaturen und Warnhinweise bleiben erhalten. Das gilt für Links, Fotos und Handschrift.
 - Grenzen wie im [Datenmodell](03-data-model.md), dazu Zutat 200, Einheit 40, Menge 100 und Schritt 2.000 Zeichen.
 
 Die gemeinsame Beispielantwort liegt in `test/fixtures/recipe_import_response.json` und wird in Dart und TypeScript getestet.

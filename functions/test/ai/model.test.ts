@@ -111,4 +111,10 @@ describe("Prompt", () => {
       expect(SYSTEM_INSTRUCTION).toContain(text);
     }
   });
+
+  it("verlangt knappe Texte, ohne dass Wichtiges verloren geht", () => {
+    for (const text of ["Lass Einleitungen, persönliche Geschichten", "Mengen, Zeiten, Temperaturen", "Hinweise zu Sicherheit, Allergenen"]) {
+      expect(SYSTEM_INSTRUCTION).toContain(text);
+    }
+  });
 });
