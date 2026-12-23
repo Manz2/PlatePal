@@ -10,6 +10,7 @@ import 'package:platepal/app/router.dart';
 import 'package:platepal/core/error/failure.dart';
 import 'package:platepal/core/settings/device_settings.dart';
 import 'package:platepal/core/time/clock_provider.dart';
+import 'package:platepal/features/recipes/application/recipe_list_providers.dart';
 import 'package:platepal/features/recipes/application/recipe_providers.dart';
 import 'package:platepal/features/recipes/domain/recipe.dart';
 import 'package:platepal/features/today/application/today_providers.dart';

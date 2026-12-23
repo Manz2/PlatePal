@@ -223,3 +223,57 @@ final class RecipeListHiddenByFilterProvider
 
 String _$recipeListHiddenByFilterHash() =>
     r'2145c2b71ad0eb1e5b3693480f1a853633bc983d';
+
+/// Farbplatz jedes Rezepts in der ungefilterten Liste, für Screens außerhalb
+/// der Liste.
+
+@ProviderFor(recipeColorSlots)
+final recipeColorSlotsProvider = RecipeColorSlotsProvider._();
+
+/// Farbplatz jedes Rezepts in der ungefilterten Liste, für Screens außerhalb
+/// der Liste.
+
+final class RecipeColorSlotsProvider
+    extends
+        $FunctionalProvider<
+          Map<String, int>,
+          Map<String, int>,
+          Map<String, int>
+        >
+    with $Provider<Map<String, int>> {
+  /// Farbplatz jedes Rezepts in der ungefilterten Liste, für Screens außerhalb
+  /// der Liste.
+  RecipeColorSlotsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'recipeColorSlotsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$recipeColorSlotsHash();
+
+  @$internal
+  @override
+  $ProviderElement<Map<String, int>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Map<String, int> create(Ref ref) {
+    return recipeColorSlots(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Map<String, int> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<String, int>>(value),
+    );
+  }
+}
+
+String _$recipeColorSlotsHash() => r'664b629aca235b82bd4183b51b9cc90c960f9bb9';

@@ -15,7 +15,7 @@ Alle Farben stehen in [`AppPalette`](../../lib/shared/app_palette.dart), einer `
 | `rose` | `#F6BFCB` | Tinte |
 | `sky` | `#9AD4E6` | Tinte |
 
-Seiten nutzen Rollen, die sich im dunklen Theme ändern: `page`, `field`, `accent`, `danger`, `primaryAction`, `navBar`, `navActive`, `mustardPage`, `rosePage`, `skyPage` (mit `skyCard`, `skyDanger`), `recipePage`, `editorHeader`, `lastBand`. Die sechs Farbplätze der Rezeptliste liefert `band(slot)`.
+Seiten nutzen Rollen, die sich im dunklen Theme ändern: `page`, `field`, `accent`, `danger`, `primaryAction`, `navBar`, `navActive`, `mustardPage`, `rosePage`, `skyPage` (mit `skyCard`, `skyDanger`), `recipePage`, `editorHeader`, `lastBand`. Die sechs Farbplätze der Rezeptliste liefert `band(slot)`. Der Platz folgt der Stelle in der sichtbaren Liste (`colorSlotAt`), nicht dem Rezept: So wechseln die Farben bei jeder Sortierung und Suche regelmäßig ab. „Heute“ nimmt die Farbe aus der ungefilterten Liste (`recipeColorSlotsProvider`).
 
 ## Schrift
 Gabarito, Stile in [`AppText`](../../lib/shared/app_text.dart): `title` (34 bis 64, Gewicht 800), `section` (22), `body` (19), `label` (16), `button` (19).

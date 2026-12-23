@@ -10,6 +10,7 @@ import 'package:platepal/features/recipes/application/recipe_providers.dart';
 import 'package:platepal/features/recipes/domain/recipe.dart';
 import 'package:platepal/features/recipes/presentation/list/deleted_band.dart';
 import 'package:platepal/features/recipes/presentation/list/recipe_band.dart';
+import 'package:platepal/shared/app_palette.dart';
 import 'package:platepal/shared/widgets/page_states.dart';
 
 import '../../../helpers/app_harness.dart';
@@ -104,6 +105,57 @@ void main() {
     expect(_bands(tester), ['asiatisch', 'bowl', 'pizza']);
     expect(app.prefs.getString(DeviceSettingsKeys.recipeSort), 'title');
     expect(_button('Filter, 1 aktiv'), findsOneWidget);
+  });
+
+  testWidgets('die Farben wechseln bei Sortierung und Suche regelmäßig', (
+    tester,
+  ) async {
+    void expectRegular(List<String> order) {
+      expect(_bands(tester), order);
+      expect(
+        [
+          for (final band in tester.widgetList<RecipeBand>(
+            find.byType(RecipeBand),
+          ))
+            band.tone.background,
+        ],
+        [
+          for (var slot = order.length - 1; slot >= 0; slot--)
+            AppPalette.light.band(slot).background,
+        ],
+      );
+    }
+
+    final app = await pump(tester);
+    expectRegular([
+      'pizza',
+      'gulasch',
+      'bowl',
+      'spaghetti',
+      'asiatisch',
+      'schnitzel',
+    ]);
+
+    await tester.tap(_button('Filter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('A bis Z'));
+    await tester.tap(find.text('Rezepte zeigen'));
+    await tester.pumpAndSettle();
+    expect(app.prefs.getString(DeviceSettingsKeys.recipeSort), 'title');
+    expectRegular([
+      'asiatisch',
+      'gulasch',
+      'bowl',
+      'pizza',
+      'schnitzel',
+      'spaghetti',
+    ]);
+
+    await tester.enterText(find.byType(TextField), 'sch');
+    await tester.pumpAndSettle();
+    final found = _bands(tester);
+    expect(found.length, inInclusiveRange(2, 5));
+    expectRegular(found);
   });
 
   testWidgets('verbirgt nur der Filter Treffer, lässt er sich löschen', (

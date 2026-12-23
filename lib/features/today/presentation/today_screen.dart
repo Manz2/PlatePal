@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_icon.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/color_page.dart';
 import '../../../shared/widgets/page_states.dart';
+import '../../recipes/application/recipe_list_providers.dart';
 import '../../recipes/application/recipe_providers.dart';
 import '../application/today_providers.dart';
 import 'today_suggestion_view.dart';

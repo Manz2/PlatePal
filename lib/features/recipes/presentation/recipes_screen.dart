@@ -204,7 +204,6 @@ class _Bands extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = AppPalette.of(context);
-    final slots = ref.watch(recipeColorSlotsProvider);
     final pending = ref.watch(pendingNoticeProvider)
         ? {
             for (final pending in ref.watch(pendingRecipesProvider))
@@ -228,7 +227,7 @@ class _Bands extends ConsumerWidget {
               : RecipeBand(
                   key: _keyOf(item),
                   recipe: recipe,
-                  tone: palette.band(slots[recipe.id] ?? 0),
+                  tone: palette.band(colorSlotAt(index, items.length)),
                   isPending: pending.contains(recipe.id),
                 );
         },
