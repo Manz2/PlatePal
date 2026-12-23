@@ -9,7 +9,7 @@ Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausd
 |---|---|
 | Alten OpenAI-Schlüssel sperren | OpenAI-Konto |
 | Vertex AI API aktivieren, Dienstkonto der Functions mit Rolle „Vertex AI User“ | Google Cloud Console |
-| Firestore in `europe-west3` anlegen, falls es noch keine Datenbank gibt | Firebase-Konsole |
+| Firestore im nativen Modus. Fehlt die Datenbank, in `europe-west3` anlegen | Firebase-Konsole |
 | App Check: App Attest für `com.platePal.ios`, Play Integrity für `com.platepal.android` | Firebase-Konsole |
 | `google-services.json` herunterladen | Firebase-Konsole, Projekteinstellungen |
 | Upload-Schlüssel für den Play Store. War die App schon dort, muss es der bisherige sein | Play Console, App-Signatur |
@@ -32,7 +32,22 @@ firebase deploy --project platepal-manz --only functions:recipeImport
 ```
 **Storage-Regeln noch nicht ersetzen.** Die neuen Regeln sperren die Ordner der alten App, sie könnte dann keine Bilder mehr hochladen. Zum Testen genügen die aktiven Regeln, die Ordner von 3.0.0 sind darin schon erlaubt.
 
-Datenbank und Firestore-Regeln lassen sich auch ohne Computer in der Firebase-Konsole einrichten: Datenbank `(default)` in `europe-west3` anlegen, dann den Inhalt von [`firestore.rules`](../firestore.rules) unter „Regeln“ einfügen. Solange die Datenbank fehlt, zeigt die App „Kein Netz in der Küche“.
+Datenbank und Firestore-Regeln lassen sich auch ohne Computer in der Firebase-Konsole einrichten: Datenbank `(default)` in `europe-west3` anlegen, dann den Inhalt von [`firestore.rules`](../firestore.rules) unter „Regeln“ einfügen. Solange die Datenbank fehlt oder im falschen Modus läuft, zeigt die App „Kein Netz in der Küche“.
+
+**Datenbank im Datastore-Modus:** Meldet die Firebase-Konsole diesen Modus, muss die Datenbank erst umgestellt werden. Das geht in der Standard Edition nur, solange sie leer ist, etwa in der Cloud Shell:
+```bash
+gcloud firestore databases describe --database='(default)' --project=platepal-manz
+gcloud firestore databases update --database='(default)' --type=firestore-native --project=platepal-manz
+```
+Danach noch einmal `describe` und prüfen:
+
+| Feld | Soll | Sonst |
+|---|---|---|
+| `type` | `FIRESTORE_NATIVE` | Umstellung hat nicht geklappt, meist weil Daten in der Datenbank liegen |
+| `realtimeUpdatesMode` | nicht `…_DISABLED` | `update` mit `--enable-realtime-updates`, dauert etwa 40 Minuten. Die App liest nur über Echtzeitaktualisierungen |
+| `locationId` | beliebig | Der Standort bleibt, wie er ist. Der Code hängt nicht daran, denn keine Function reagiert auf Firestore-Ereignisse |
+
+Danach die Regeln veröffentlichen. Zusätzliche Indizes braucht die App nicht.
 
 ## 2. Auf echten Geräten testen
 Beide Builds in Codemagic starten und über TestFlight und den internen Test im Play Store verteilen. Mit einem **neuen Testkonto** arbeiten, nicht mit einem, das umziehen soll.
