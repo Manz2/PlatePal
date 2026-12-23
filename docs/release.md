@@ -8,7 +8,7 @@ Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausd
 | Was | Wo |
 |---|---|
 | Alten OpenAI-Schlüssel sperren | OpenAI-Konto |
-| App Check: Play Integrity für `com.platepal.android`. App Attest für `com.platePal.ios` ist eingerichtet | Firebase-Konsole |
+| App Check: Play Integrity für `com.platepal.android`. App Attest für `com.platePal.ios` ist eingerichtet. Die Team-ID der iOS-App in den Firebase-Projekteinstellungen muss zum Apple-Konto passen, sonst lehnt App Check jede Anfrage ab | Firebase-Konsole |
 | `google-services.json` herunterladen | Firebase-Konsole, Projekteinstellungen |
 | Upload-Schlüssel für den Play Store. War die App schon dort, muss es der bisherige sein | Play Console, App-Signatur |
 
