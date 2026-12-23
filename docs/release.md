@@ -1,6 +1,6 @@
 # Release 3.0.0
 
-> **Status:** in Arbeit. Firestore-Datenbank, Firestore-Regeln und die Function `recipeImport` sind seit dem 23.12.2026 im echten Projekt aktiv, alles andere steht noch aus.
+> **Status:** in Arbeit. Seit dem 23.12.2026 sind Firestore-Datenbank, Firestore-Regeln und die Function `recipeImport` im echten Projekt aktiv, die alte Realtime Database ist auf nur Lesen gestellt und die Rezepte sind umgezogen. Alles andere steht noch aus.
 
 Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausdrückliches Ja.
 
@@ -51,6 +51,8 @@ Automatische Tests decken das nicht ab:
 3.0.0 in beiden Stores einreichen, Veröffentlichung auf **manuell** stellen. Beschreibung und Screenshots erneuern.
 
 ## 5. Stichtag (Freigabe)
+Die Schritte 1 bis 3 sind erledigt, in der alten App lässt sich seitdem nichts mehr speichern.
+
 1. Alte Realtime Database auf nur Lesen stellen, eine noch laufende Web-Version abschalten.
 2. Bildspeicher sichern.
 3. Umzug mit `--write` ausführen, Abgleich und Stichprobe prüfen.

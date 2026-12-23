@@ -1,6 +1,6 @@
 # 10 – Datenumzug
 
-> **Status:** Skript umgesetzt und im Emulator getestet. Der Umzug der echten Daten steht aus.
+> **Status:** Umzug der echten Daten am 23.12.2026 ohne Abweichung abgeschlossen. Das Hinweis-Rezept in der alten App steht aus.
 
 Einmaliger Umzug von der Realtime Database und den alten Bildordnern nach Firestore und in die neue Bildstruktur. Begründung: [ADR-0007](../adr/0007-datenumzug-einmalig-mit-kopien.md) und [ADR-0010](../adr/0010-umzugsskript-mit-pruefsummen.md). Zuordnung der Felder: [03 – Datenmodell](03-data-model.md#umzug-aus-der-realtime-database).
 
@@ -69,7 +69,7 @@ Jeder Fall steht mit Pfad im Bericht. Namen, E-Mail-Adressen und Rezeptinhalte s
 | `accountInvalid` | kein lesbares Konto, wird ausgelassen |
 | `targetExists`, `failed`, `checkFailed` | Ziel belegt, Schreibfehler oder Abgleich falsch. Bei Rezepten eine Abweichung |
 
-HEIC-Fotos kann `sharp` nicht lesen, sie erscheinen als `imageUnreadable`.
+HEIC-Fotos kann `sharp` nicht lesen, sie erscheinen als `imageUnreadable`. Beim Umzug der echten Daten wurde das betroffene Foto vorab von Hand in JPEG umgewandelt.
 
 ## Ablauf
 Jeder Zugriff auf das echte Projekt braucht eine ausdrückliche Freigabe. Sicherungen und Berichte enthalten Nutzerdaten oder UIDs und gehören nur nach `local-backups/` (von Git ausgenommen). Benötigt werden Node 22, die Firebase CLI (Version 14 mit Java 21) und Anmeldedaten über Application Default Credentials.
