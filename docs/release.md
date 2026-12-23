@@ -1,6 +1,6 @@
 # Release 3.0.0
 
-> **Status:** in Arbeit. Firestore-Datenbank und Firestore-Regeln sind seit dem 23.12.2026 im echten Projekt aktiv, alles andere steht noch aus.
+> **Status:** in Arbeit. Firestore-Datenbank, Firestore-Regeln und die Function `recipeImport` sind seit dem 23.12.2026 im echten Projekt aktiv, alles andere steht noch aus.
 
 Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausdrückliches Ja.
 
@@ -8,8 +8,7 @@ Jeder Schritt mit „Freigabe“ trifft echte Nutzer und braucht vorher ein ausd
 | Was | Wo |
 |---|---|
 | Alten OpenAI-Schlüssel sperren | OpenAI-Konto |
-| Vertex AI API aktivieren, Dienstkonto der Functions mit Rolle „Vertex AI User“ | Google Cloud Console |
-| App Check: App Attest für `com.platePal.ios`, Play Integrity für `com.platepal.android` | Firebase-Konsole |
+| App Check: Play Integrity für `com.platepal.android`. App Attest für `com.platePal.ios` ist eingerichtet | Firebase-Konsole |
 | `google-services.json` herunterladen | Firebase-Konsole, Projekteinstellungen |
 | Upload-Schlüssel für den Play Store. War die App schon dort, muss es der bisherige sein | Play Console, App-Signatur |
 

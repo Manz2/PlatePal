@@ -1,6 +1,6 @@
 # 06 – Sicherheit & Multi-Tenancy
 
-> **Status:** Regeln und Functions gebaut und im Emulator getestet, noch nicht deployt.
+> **Status:** Regeln und Functions gebaut und im Emulator getestet. Im echten Projekt aktiv sind bisher die Firestore-Regeln und `recipeImport`.
 
 ## Trennung der Konten
 Alle Daten liegen unter `users/{uid}` und gehören genau einem Konto ([ADR-0002](../adr/0002-geteiltes-konto-statt-gruppen.md)). Mehrere Geräte im selben Konto haben dieselben Rechte.
