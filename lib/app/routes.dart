@@ -16,6 +16,7 @@ abstract final class Routes {
   static const profile = '/profile';
 
   static const importPhoto = '/import/photo';
+  static const importPhotoFromGallery = '$importPhoto?source=gallery';
   static const importLink = '/import/link';
 
   /// Editor für ein neues Rezept; übernimmt ein Import-Ergebnis, falls da.

@@ -88,6 +88,11 @@ class _NoRecipes extends StatelessWidget {
           onPressed: () => context.push(Routes.importPhoto),
         ),
         PillButton(
+          label: l10n.newGallery,
+          style: PillStyle.outline,
+          onPressed: () => context.push(Routes.importPhotoFromGallery),
+        ),
+        PillButton(
           label: l10n.todayEmptyLink,
           style: PillStyle.outline,
           onPressed: () => context.push(Routes.importLink),

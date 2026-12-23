@@ -139,7 +139,12 @@ List<RouteBase> appRoutes() => [
         StatefulShellBranch(routes: [_route(path, (_) => screen)]),
     ],
   ),
-  _route(Routes.importPhoto, (_) => const PhotoImportScreen()),
+  _route(
+    Routes.importPhoto,
+    (state) => PhotoImportScreen(
+      fromGallery: state.uri.queryParameters['source'] == 'gallery',
+    ),
+  ),
   _route(Routes.importLink, (_) => const LinkImportScreen()),
   _route(
     Routes.createRecipe,

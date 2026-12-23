@@ -106,6 +106,43 @@ void main() {
       expect(app.location, Routes.newRecipe);
     });
 
+    testWidgets('von „Heute“ aus öffnet sich die Galerie', (tester) async {
+      picking.galleryImages = [_photo];
+      final app = await pump(tester, Routes.today);
+      await tester.tap(find.text('Bild aus der Galerie'));
+      await tester.pumpAndSettle();
+      expect(picking.calls, ['pickImages 5']);
+      expect(app.imports.sources, [
+        const ImportSource.photos([_photo]),
+      ]);
+    });
+
+    testWidgets('abgebrochene Galerie führt zurück zu „Heute“', (tester) async {
+      final app = await pump(tester, Routes.today);
+      await tester.tap(find.text('Bild aus der Galerie'));
+      await tester.pumpAndSettle();
+      expect(picking.calls, ['pickImages 5']);
+      expect(app.location, Routes.today);
+    });
+
+    testWidgets('nach einem unlesbaren Foto geht auch die Galerie', (
+      tester,
+    ) async {
+      picking
+        ..photo = _photo
+        ..galleryImages = [_photo];
+      final app = await pump(
+        tester,
+        Routes.importPhoto,
+        answer: (_) async =>
+            throw const Failure.recipeImport(ImportFailureReason.noRecipe),
+      );
+      await tester.tap(find.text('Bild aus der Galerie'));
+      await tester.pumpAndSettle();
+      expect(picking.calls, ['takePhoto', 'pickImages 5']);
+      expect(app.imports.sources, hasLength(2));
+    });
+
     testWidgets('Abbrechen verwirft das späte Ergebnis', (tester) async {
       picking.photo = _photo;
       final answer = Completer<ImportedRecipe>();
@@ -178,6 +215,28 @@ void main() {
   });
 
   group('Link-Import', () {
+    testWidgets('das Feld behält Fokus und Text, wenn die Tastatur kommt', (
+      tester,
+    ) async {
+      addTearDown(tester.view.resetViewInsets);
+      await pump(tester, Routes.importLink);
+      await tester.showKeyboard(find.byType(TextField));
+      final field = tester.state(find.byType(EditableText));
+      // Die Tastatur blendet den Teller hinter dem Formular aus.
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: 336 * tester.view.devicePixelRatio,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.state(find.byType(EditableText)), same(field));
+      expect(tester.testTextInput.isVisible, isTrue);
+
+      tester.testTextInput.enterText('beispiel.de/pizza');
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
+      expect(tester.state(find.byType(EditableText)), same(field));
+      expect(find.text('beispiel.de/pizza'), findsOneWidget);
+    });
+
     testWidgets('ein ungültiger Link wird erklärt', (tester) async {
       final app = await pump(tester, Routes.importLink);
       await enterLink(tester, 'pizza');

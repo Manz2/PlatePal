@@ -145,6 +145,7 @@ class ImportFailedPage extends StatelessWidget {
     required this.onRetry,
     required this.onChange,
     required this.onWrite,
+    this.onGallery,
     this.onScreenshot,
     super.key,
   });
@@ -160,6 +161,9 @@ class ImportFailedPage extends StatelessWidget {
   /// Neues Foto machen oder Link ändern.
   final VoidCallback onChange;
   final VoidCallback onWrite;
+
+  /// Nur beim Foto.
+  final VoidCallback? onGallery;
 
   /// Nur beim Link.
   final VoidCallback? onScreenshot;
@@ -234,6 +238,11 @@ class ImportFailedPage extends StatelessWidget {
             icon: AppIcons.camera,
             style: PillStyle.white,
             onPressed: onChange,
+          ),
+          PillButton(
+            label: l10n.newGallery,
+            style: PillStyle.outline,
+            onPressed: onGallery,
           ),
           write,
         ],
